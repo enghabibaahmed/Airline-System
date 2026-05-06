@@ -1,6 +1,5 @@
 USE master;
 GO
--- قفل أي اتصالات مفتوحة ومسح الداتابيز القديمة
 IF EXISTS (SELECT name FROM sys.databases WHERE name = N'AirlineDB')
 BEGIN
     ALTER DATABASE AirlineDB SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
