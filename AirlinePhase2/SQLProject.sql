@@ -64,6 +64,7 @@ CREATE TABLE Flights (
     Origin VARCHAR(100),
     Destination VARCHAR(100),
     Status VARCHAR(50),
+    Base_Price DECIMAL(10, 2),
     Plane_id INT FOREIGN KEY REFERENCES Planes(Plane_id)
 );
 
