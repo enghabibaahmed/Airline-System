@@ -1,6 +1,6 @@
 ﻿namespace AirlinePhase2
 {
-    partial class Form5
+    partial class FlightManagement
     {
         private System.ComponentModel.IContainer components = null;
 

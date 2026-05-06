@@ -159,17 +159,17 @@ INSERT INTO Flight_Attendants (Flight_Att_Id, Name, Email) VALUES
 (9, 'Aya', 'aya@airline.com'),
 (10, 'Nada', 'nada@airline.com');
 
-INSERT INTO Flights (Flight_Id, Departure_Time, Arrival_Time, Origin, Destination, Status, Plane_id) VALUES
-(1001, '2026-06-01 08:00:00', '2026-06-01 12:00:00', 'Cairo', 'Dubai', 'Scheduled', 101),
-(1002, '2026-06-02 14:00:00', '2026-06-02 18:30:00', 'Cairo', 'London', 'Scheduled', 103),
-(1003, '2026-06-03 09:00:00', '2026-06-03 11:00:00', 'Alexandria', 'Riyadh', 'Delayed', 102),
-(1004, '2026-06-04 10:00:00', '2026-06-04 15:00:00', 'Cairo', 'Paris', 'Completed', 104),
-(1005, '2026-06-05 22:00:00', '2026-06-06 06:00:00', 'Cairo', 'New York', 'Scheduled', 105),
-(1006, '2026-06-06 07:00:00', '2026-06-06 09:00:00', 'Aswan', 'Cairo', 'In the air', 106),
-(1007, '2026-06-07 13:00:00', '2026-06-07 17:00:00', 'Cairo', 'Rome', 'Scheduled', 107),
-(1008, '2026-06-08 01:00:00', '2026-06-08 14:00:00', 'Cairo', 'Tokyo', 'Delayed', 108),
-(1009, '2026-06-09 16:00:00', '2026-06-09 18:00:00', 'Sharm El-Sheikh', 'Amman', 'Scheduled', 109),
-(1010, '2026-06-10 11:00:00', '2026-06-10 16:00:00', 'Cairo', 'Berlin', 'Completed', 110);
+INSERT INTO Flights (Flight_Id, Departure_Time, Arrival_Time, Origin, Destination, Status, Base_Price, Plane_id) VALUES
+(1001, '2026-06-01 08:00:00', '2026-06-01 12:00:00', 'Cairo', 'Dubai', 'Scheduled', 350.00, 101),
+(1002, '2026-06-02 14:00:00', '2026-06-02 18:30:00', 'Cairo', 'London', 'Scheduled', 850.50, 103),
+(1003, '2026-06-03 09:00:00', '2026-06-03 11:00:00', 'Alexandria', 'Riyadh', 'Delayed', 250.00, 102),
+(1004, '2026-06-04 10:00:00', '2026-06-04 15:00:00', 'Cairo', 'Paris', 'Completed', 800.00, 104),
+(1005, '2026-06-05 22:00:00', '2026-06-06 06:00:00', 'Cairo', 'New York', 'Scheduled', 1200.00, 105),
+(1006, '2026-06-06 07:00:00', '2026-06-06 09:00:00', 'Aswan', 'Cairo', 'In the air', 150.00, 106),
+(1007, '2026-06-07 13:00:00', '2026-06-07 17:00:00', 'Cairo', 'Rome', 'Scheduled', 700.00, 107),
+(1008, '2026-06-08 01:00:00', '2026-06-08 14:00:00', 'Cairo', 'Tokyo', 'Delayed', 1500.00, 108),
+(1009, '2026-06-09 16:00:00', '2026-06-09 18:00:00', 'Sharm El-Sheikh', 'Amman', 'Scheduled', 200.00, 109),
+(1010, '2026-06-10 11:00:00', '2026-06-10 16:00:00', 'Cairo', 'Berlin', 'Completed', 750.00, 110);
 
 -- ==========================================
 -- Auto-Generate Seats for all Planes

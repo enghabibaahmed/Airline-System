@@ -20,7 +20,6 @@ namespace AirlinePhase2
         private List<CartItem> cartItems = new List<CartItem>();
         private List<int> preBookedSeatIds = new List<int>();
 
-        // Variables to hold pending New User data until checkout
         private bool isPendingNewUser = false;
         private string pendingUserName = "";
         private string pendingUserEmail = "";
@@ -94,7 +93,6 @@ namespace AirlinePhase2
         {
             if (rdoNewUser.Checked)
             {
-                // Hide the User ID fields for New Users
                 lblUserId.Visible = false;
                 txtUserId.Visible = false;
 
@@ -140,7 +138,6 @@ namespace AirlinePhase2
             economyPrice = 0m;
             businessPrice = 0m;
 
-            // Reset pending user data
             isPendingNewUser = false;
             pendingUserName = "";
             pendingUserEmail = "";
@@ -236,7 +233,7 @@ namespace AirlinePhase2
                             return;
                         }
                     }
-                    isPendingNewUser = false; // Definitely an existing user
+                    isPendingNewUser = false;
                 }
                 catch (FormatException)
                 {
@@ -253,7 +250,6 @@ namespace AirlinePhase2
             {
                 try
                 {
-                    // Validation: User ID is NO LONGER required here!
                     if (string.IsNullOrWhiteSpace(txtUserName.Text) ||
                         string.IsNullOrWhiteSpace(txtUserEmail.Text) ||
                         string.IsNullOrWhiteSpace(txtUserPhone.Text))
@@ -266,7 +262,6 @@ namespace AirlinePhase2
                     UserEmail = txtUserEmail.Text.Trim();
                     UserPhone = txtUserPhone.Text.Trim();
 
-                    // Save data to be inserted LATER during checkout
                     isPendingNewUser = true;
                     pendingUserName = UserName;
                     pendingUserEmail = UserEmail;
@@ -279,7 +274,6 @@ namespace AirlinePhase2
                 }
             }
 
-            // Display "Auto" if it's a new user, otherwise display the ID
             lblUserIdOut.Text = isPendingNewUser ? "Auto" : UserId.ToString();
             lblUserNameOut.Text = UserName.ToString();
             lblUserEmailOut.Text = UserEmail.ToString();
@@ -316,7 +310,6 @@ namespace AirlinePhase2
                 {
                     conn.Open();
 
-                    // Query dynamically calculates Total Seats on the Plane MINUS the Tickets already booked for this Flight
                     string flightQuery = @"
                         SELECT 
                             f.Flight_Id, 
@@ -343,7 +336,7 @@ namespace AirlinePhase2
                                 reader["Destination"],
                                 reader["Departure_Time"],
                                 reader["Arrival_Time"],
-                                reader["AvailableSeats"], // Handled dynamically from the query
+                                reader["AvailableSeats"], 
                                 reader["Base_Price"],
                                 Convert.ToDecimal(reader["Base_Price"]) * 2m
                             );
@@ -389,7 +382,6 @@ namespace AirlinePhase2
                     }
 
                     preBookedSeatIds.Clear();
-                    // Removed the Status check here
                     var cmdTickets = new SqlCommand("SELECT Seat_Id FROM Tickets WHERE Flight_Id = @flightId", conn);
                     cmdTickets.Parameters.AddWithValue("@flightId", selectedFlightId);
                     using (var reader = cmdTickets.ExecuteReader())
@@ -465,12 +457,11 @@ namespace AirlinePhase2
                             string seatNumber = reader["Seat_Number"].ToString();
                             string seatClass = reader["Class"].ToString();
 
-                            // Updated to just handle Business and Economy
                             Color origColor;
                             if (seatClass.Contains("Business"))
                                 origColor = Color.Plum;
                             else
-                                origColor = Color.LightBlue; // Defaults to Economy
+                                origColor = Color.LightBlue; 
 
                             Button seatBtn = new Button
                             {
@@ -570,7 +561,6 @@ namespace AirlinePhase2
                         }
                     }
 
-                    // Removed the Status check here
                     var cmdCheck = new SqlCommand("SELECT COUNT(*) FROM Tickets WHERE National_Id = @natId AND Flight_Id = @flightId", conn);
                     cmdCheck.Parameters.AddWithValue("@natId", nationalId);
                     cmdCheck.Parameters.AddWithValue("@flightId", selectedFlightId);
@@ -766,7 +756,6 @@ namespace AirlinePhase2
             string paymentMethod = rdoCash.Checked ? "Cash" : "Credit Card";
             int currentUserId = 0;
 
-            // Only try to parse the label if it's NOT a pending new user
             if (!isPendingNewUser)
             {
                 currentUserId = Convert.ToInt32(lblUserIdOut.Text);
@@ -782,12 +771,11 @@ namespace AirlinePhase2
                     {
                         try
                         {
-                            // 1. If this is a brand new user, auto-generate ID and insert them FIRST
                             if (isPendingNewUser)
                             {
                                 var cmdGetUserId = new SqlCommand("SELECT ISNULL(MAX(User_ID), 0) FROM Users", conn, transaction);
                                 object resultUser = cmdGetUserId.ExecuteScalar();
-                                currentUserId = Convert.ToInt32(resultUser) + 1; // Auto-increment the User_ID
+                                currentUserId = Convert.ToInt32(resultUser) + 1;
 
                                 var insertUserCmd = new SqlCommand("INSERT INTO Users (User_ID, Name, Email, Phone_No) VALUES (@id, @name, @email, @phone)", conn, transaction);
                                 insertUserCmd.Parameters.AddWithValue("@id", currentUserId);
@@ -797,11 +785,9 @@ namespace AirlinePhase2
 
                                 insertUserCmd.ExecuteNonQuery();
 
-                                // Flag as false so they aren't inserted again if something loops
                                 isPendingNewUser = false;
                             }
 
-                            // 2. Process Tickets
                             int nextTicketId = 5001;
                             var cmdGetId = new SqlCommand("SELECT ISNULL(MAX(Ticket_ID), 5000) FROM Tickets", conn, transaction);
                             object result = cmdGetId.ExecuteScalar();
@@ -814,7 +800,6 @@ namespace AirlinePhase2
                             {
                                 int baggageLimit = item.SeatClass.Contains("Business") ? 40 : 30;
 
-                                // Removed 'Status' column from insert
                                 string insertSql = @"
                                     INSERT INTO Tickets 
                                     (Ticket_ID, Price, Baggage_Limit, Payment_Date, Payment_Method, Flight_Id, Seat_Id, National_Id, User_ID) 

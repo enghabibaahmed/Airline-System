@@ -2,9 +2,9 @@ using System.Data.SqlClient;
 
 namespace AirlinePhase2
 {
-    public partial class Form1 : Form
+    public partial class PassengerManagement : Form
     {
-        public Form1()
+        public PassengerManagement()
         {
             InitializeComponent();
         }

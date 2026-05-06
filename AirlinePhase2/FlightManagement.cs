@@ -6,12 +6,13 @@ using System.Windows.Forms;
 
 namespace AirlinePhase2
 {
-    public partial class Form5 : Form
+    public partial class FlightManagement : Form
     {
-        string conStr = @"Data Source=HABIBA;Initial Catalog=AirlineDB;Integrated Security=True";
+        private MainMenu mainMenu;
+        string conStr = @"Data Source=YOUSSEF\SQLEXPRESS;Initial Catalog=AirlineDB;Integrated Security=True";
         int selectedFlightId = -1;
 
-        public Form5()
+        public FlightManagement()
         {
             InitializeComponent();
 
@@ -178,9 +179,11 @@ namespace AirlinePhase2
         //==========================================
         private void btnMainMenu_Click(object sender, EventArgs e)
         {
+            if (mainMenu != null)
+            {
+                mainMenu.Show();
+            }
             this.Hide();
-            Form1 f = new Form1();
-            f.Show();
         }
         //==========================================
         // UPDATE FLIGHT

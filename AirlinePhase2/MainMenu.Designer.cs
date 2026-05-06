@@ -74,6 +74,7 @@
             FlightMenu.TabIndex = 3;
             FlightMenu.Text = "Flight Dashboard";
             FlightMenu.UseVisualStyleBackColor = true;
+            FlightMenu.Click += FlightMenu_Click;
             // 
             // TicketsMenu
             // 

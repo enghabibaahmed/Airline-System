@@ -10,8 +10,9 @@ namespace AirlinePhase2
 {
     public partial class MainMenu : Form
     {
-        Form1 PassengerM = new Form1();
+        PassengerManagement PassengerM = new PassengerManagement();
         TicketBooking TicketM = new TicketBooking();
+        FlightManagement FlightM = new FlightManagement();
         public MainMenu()
         {
             PassengerM.FormClosed += (s, args) => Application.Exit();
@@ -31,6 +32,13 @@ namespace AirlinePhase2
         private void TicketsMenu_Click(object sender, EventArgs e)
         {
             TicketM.Show();
+
+            this.Hide();
+        }
+
+        private void FlightMenu_Click(object sender, EventArgs e)
+        {
+            FlightM.Show();
 
             this.Hide();
         }
