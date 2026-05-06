@@ -55,6 +55,7 @@ CREATE TABLE Flights (
     Origin VARCHAR(100),
     Destination VARCHAR(100),
     Status VARCHAR(50),
+    Base_Price DECIMAL(10, 2),
     Plane_id INT FOREIGN KEY REFERENCES Planes(Plane_id)
 );
 
@@ -94,25 +95,29 @@ INSERT INTO Users (User_ID, Name, Email, Phone_No) VALUES
 (3, 'Desk Clerk', 'clerk@airline.com', '01000000003');
 
 INSERT INTO Planes (Plane_id, Plane_Model, Total_Capacity) VALUES
-(101, 'Boeing 737', 150),
-(102, 'Airbus A320', 180),
-(103, 'Boeing 777', 300);
+(101, 'Boeing 737', 150);
 
--- Using the IDs provided in your Phase 1 document [cite: 8]
 INSERT INTO Passengers (National_Id, Passport_No, Nationality, Gender, Name, Email, Phone_No) VALUES
 ('2301028', 'P111222', 'Egyptian', 'Male', 'Mina', 'mina@email.com', '01234567890'),
 ('2300282', 'P333444', 'Egyptian', 'Male', 'John', 'john@email.com', '01122334455'),
 ('2300578', 'P555666', 'Egyptian', 'Male', 'Youssef', 'youssef@email.com', '01555667788');
 
-INSERT INTO Flights (Flight_Id, Departure_Time, Arrival_Time, Origin, Destination, Status, Plane_id) VALUES
-(1001, '2026-06-01 08:00:00', '2026-06-01 12:00:00', 'Cairo', 'Dubai', 'Scheduled', 101),
-(1002, '2026-06-02 14:00:00', '2026-06-02 18:30:00', 'Cairo', 'London', 'Scheduled', 103),
-(1003, '2026-06-03 09:00:00', '2026-06-03 11:00:00', 'Alexandria', 'Riyadh', 'Delayed', 102);
+INSERT INTO Flights (Flight_Id, Departure_Time, Arrival_Time, Origin, Destination, Status, Base_Price, Plane_id) VALUES
+(1001, '2026-06-01 08:00:00', '2026-06-01 12:00:00', 'Cairo', 'Dubai', 'Scheduled', 350.00, 101),
+(1002, '2026-06-02 14:00:00', '2026-06-02 18:30:00', 'Cairo', 'London', 'Scheduled', 850.50, 101),
+(1003, '2026-06-03 09:00:00', '2026-06-03 11:00:00', 'Alexandria', 'Riyadh', 'Delayed', 200.00, 101);
 
 INSERT INTO Seats (Seat_Id, Seat_Number, Class, Plane_id) VALUES
-(1, '1A', 'First Class', 101),
-(2, '12B', 'Economy', 101),
-(3, '5C', 'Business', 103);
+(1, '1A', 'Business', 101), (2, '1B', 'Business', 101), (3, '1C', 'Business', 101), (4, '1D', 'Business', 101),
+(5, '2A', 'Business', 101), (6, '2B', 'Business', 101), (7, '2C', 'Business', 101), (8, '2D', 'Business', 101),
+(9, '3A', 'Business', 101), (10, '3B', 'Business', 101), (11, '3C', 'Business', 101), (12, '3D', 'Business', 101),
+(13, '4A', 'Business', 101), (14, '4B', 'Business', 101), (15, '4C', 'Business', 101), (16, '4D', 'Business', 101),
+(17, '5A', 'Economy', 101), (18, '5B', 'Economy', 101), (19, '5C', 'Economy', 101), (20, '5D', 'Economy', 101),
+(21, '6A', 'Economy', 101), (22, '6B', 'Economy', 101), (23, '6C', 'Economy', 101), (24, '6D', 'Economy', 101),
+(25, '7A', 'Economy', 101), (26, '7B', 'Economy', 101), (27, '7C', 'Economy', 101), (28, '7D', 'Economy', 101),
+(29, '8A', 'Economy', 101), (30, '8B', 'Economy', 101), (31, '8C', 'Economy', 101), (32, '8D', 'Economy', 101),
+(33, '9A', 'Economy', 101), (34, '9B', 'Economy', 101), (35, '9C', 'Economy', 101), (36, '9D', 'Economy', 101),
+(37, '10A', 'Economy', 101), (38, '10B', 'Economy', 101), (39, '10C', 'Economy', 101), (40, '10D', 'Economy', 101);
 
 INSERT INTO Tickets (Ticket_ID, Price, Baggage_Limit, Status, Payment_Date, Payment_Method, Flight_Id, Seat_Id, National_Id, User_ID) VALUES
 (5001, 450.00, 30, 'Confirmed', '2026-05-10', 'Credit Card', 1001, 1, '2301028', 1),

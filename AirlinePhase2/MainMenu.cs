@@ -16,6 +16,7 @@ namespace AirlinePhase2
         {
             PassengerM.FormClosed += (s, args) => Application.Exit();
             TicketM.FormClosed += (s, args) => Application.Exit();
+            TicketM.SetMainMenuReference(this);
 
             InitializeComponent();
         }
