@@ -72,6 +72,27 @@ BEGIN
 END;
 GO
 
+CREATE OR ALTER PROCEDURE UpdatePassenger
+    @NID VARCHAR(20),
+    @Passport VARCHAR(50),
+    @Nat VARCHAR(50),
+    @Gen VARCHAR(10),
+    @Name VARCHAR(100),
+    @Email VARCHAR(100),
+    @Phone VARCHAR(20)
+AS
+BEGIN
+    UPDATE Passengers
+    SET Passport_No = @Passport,
+        Nationality = @Nat,
+        Gender = @Gen,
+        Name = @Name,
+        Email = @Email,
+        Phone_No = @Phone
+    WHERE National_Id = @NID;
+END;
+GO
+
 --Planes Table Search & Filter
 
 CREATE OR ALTER PROCEDURE SearchPlane
@@ -310,6 +331,13 @@ BEGIN
 END;
 GO
 
+CREATE OR ALTER PROCEDURE CancelTicket
+    @TID INT
+AS
+BEGIN
+    DELETE FROM Tickets WHERE Ticket_ID = @TID;
+END;
+GO
 
 -- other procedures
 
@@ -360,6 +388,7 @@ CREATE OR ALTER PROCEDURE GetPassengerFlightHistory
 AS
 BEGIN
     SELECT
+        T.Ticket_ID,
         P.Name AS Passenger_Name,
         P.Passport_No,
 

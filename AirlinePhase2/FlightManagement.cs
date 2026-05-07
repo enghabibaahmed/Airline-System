@@ -12,6 +12,10 @@ namespace AirlinePhase2
         string conStr = @"Data Source=YOUSSEF\SQLEXPRESS;Initial Catalog=AirlineDB;Integrated Security=True";
         int selectedFlightId = -1;
 
+        public void SetMainMenuReference(MainMenu menu)
+        {
+            mainMenu = menu;
+        }
         public FlightManagement()
         {
             InitializeComponent();

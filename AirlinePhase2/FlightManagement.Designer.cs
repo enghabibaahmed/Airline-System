@@ -138,7 +138,7 @@
             // cmbStatus
             // 
             cmbStatus.FormattingEnabled = true;
-            cmbStatus.Items.AddRange(new object[] { "Completed", "In the air", "On schedule", "Delayed" });
+            cmbStatus.Items.AddRange(new object[] { "Completed", "In the air", "Scheduled", "Delayed" });
             cmbStatus.Location = new Point(459, 18);
             cmbStatus.Name = "cmbStatus";
             cmbStatus.Size = new Size(150, 28);
