@@ -1,0 +1,48 @@
+C:\Users\LENOVO\source\repos\AirlinePhase2\AirlinePhase2\bin\Debug\net10.0-windows\AirlinePhase2.exe
+C:\Users\LENOVO\source\repos\AirlinePhase2\AirlinePhase2\bin\Debug\net10.0-windows\AirlinePhase2.deps.json
+C:\Users\LENOVO\source\repos\AirlinePhase2\AirlinePhase2\bin\Debug\net10.0-windows\AirlinePhase2.runtimeconfig.json
+C:\Users\LENOVO\source\repos\AirlinePhase2\AirlinePhase2\bin\Debug\net10.0-windows\AirlinePhase2.dll
+C:\Users\LENOVO\source\repos\AirlinePhase2\AirlinePhase2\bin\Debug\net10.0-windows\AirlinePhase2.pdb
+C:\Users\LENOVO\source\repos\AirlinePhase2\AirlinePhase2\obj\Debug\net10.0-windows\AirlinePhase2.Form1.resources
+C:\Users\LENOVO\source\repos\AirlinePhase2\AirlinePhase2\obj\Debug\net10.0-windows\AirlinePhase2.csproj.GenerateResource.cache
+C:\Users\LENOVO\source\repos\AirlinePhase2\AirlinePhase2\obj\Debug\net10.0-windows\AirlinePhase2.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\LENOVO\source\repos\AirlinePhase2\AirlinePhase2\obj\Debug\net10.0-windows\AirlinePhase2.AssemblyInfoInputs.cache
+C:\Users\LENOVO\source\repos\AirlinePhase2\AirlinePhase2\obj\Debug\net10.0-windows\AirlinePhase2.AssemblyInfo.cs
+C:\Users\LENOVO\source\repos\AirlinePhase2\AirlinePhase2\obj\Debug\net10.0-windows\AirlinePhase2.csproj.CoreCompileInputs.cache
+C:\Users\LENOVO\source\repos\AirlinePhase2\AirlinePhase2\obj\Debug\net10.0-windows\AirlinePhase2.dll
+C:\Users\LENOVO\source\repos\AirlinePhase2\AirlinePhase2\obj\Debug\net10.0-windows\refint\AirlinePhase2.dll
+C:\Users\LENOVO\source\repos\AirlinePhase2\AirlinePhase2\obj\Debug\net10.0-windows\AirlinePhase2.pdb
+C:\Users\LENOVO\source\repos\AirlinePhase2\AirlinePhase2\obj\Debug\net10.0-windows\AirlinePhase2.genruntimeconfig.cache
+C:\Users\LENOVO\source\repos\AirlinePhase2\AirlinePhase2\obj\Debug\net10.0-windows\ref\AirlinePhase2.dll
+C:\Users\LENOVO\source\repos\AirlinePhase2\AirlinePhase2\bin\Debug\net10.0-windows\System.Data.SqlClient.dll
+C:\Users\LENOVO\source\repos\AirlinePhase2\AirlinePhase2\bin\Debug\net10.0-windows\runtimes\win-arm64\native\sni.dll
+C:\Users\LENOVO\source\repos\AirlinePhase2\AirlinePhase2\bin\Debug\net10.0-windows\runtimes\win-x64\native\sni.dll
+C:\Users\LENOVO\source\repos\AirlinePhase2\AirlinePhase2\bin\Debug\net10.0-windows\runtimes\win-x86\native\sni.dll
+C:\Users\LENOVO\source\repos\AirlinePhase2\AirlinePhase2\bin\Debug\net10.0-windows\runtimes\unix\lib\net8.0\System.Data.SqlClient.dll
+C:\Users\LENOVO\source\repos\AirlinePhase2\AirlinePhase2\bin\Debug\net10.0-windows\runtimes\win\lib\net8.0\System.Data.SqlClient.dll
+C:\Users\LENOVO\source\repos\AirlinePhase2\AirlinePhase2\obj\Debug\net10.0-windows\AirlinePhase2.csproj.AssemblyReference.cache
+C:\Users\LENOVO\source\repos\AirlinePhase2\AirlinePhase2\obj\Debug\net10.0-windows\AirlineP.94685897.Up2Date
+M:\Junior\Database Systems\project\AirlinePhase2\AirlinePhase2\bin\Debug\net10.0-windows\AirlinePhase2.exe
+M:\Junior\Database Systems\project\AirlinePhase2\AirlinePhase2\bin\Debug\net10.0-windows\AirlinePhase2.deps.json
+M:\Junior\Database Systems\project\AirlinePhase2\AirlinePhase2\bin\Debug\net10.0-windows\AirlinePhase2.runtimeconfig.json
+M:\Junior\Database Systems\project\AirlinePhase2\AirlinePhase2\bin\Debug\net10.0-windows\AirlinePhase2.dll
+M:\Junior\Database Systems\project\AirlinePhase2\AirlinePhase2\bin\Debug\net10.0-windows\AirlinePhase2.pdb
+M:\Junior\Database Systems\project\AirlinePhase2\AirlinePhase2\bin\Debug\net10.0-windows\System.Data.SqlClient.dll
+M:\Junior\Database Systems\project\AirlinePhase2\AirlinePhase2\bin\Debug\net10.0-windows\runtimes\win-arm64\native\sni.dll
+M:\Junior\Database Systems\project\AirlinePhase2\AirlinePhase2\bin\Debug\net10.0-windows\runtimes\win-x64\native\sni.dll
+M:\Junior\Database Systems\project\AirlinePhase2\AirlinePhase2\bin\Debug\net10.0-windows\runtimes\win-x86\native\sni.dll
+M:\Junior\Database Systems\project\AirlinePhase2\AirlinePhase2\bin\Debug\net10.0-windows\runtimes\unix\lib\net8.0\System.Data.SqlClient.dll
+M:\Junior\Database Systems\project\AirlinePhase2\AirlinePhase2\bin\Debug\net10.0-windows\runtimes\win\lib\net8.0\System.Data.SqlClient.dll
+M:\Junior\Database Systems\project\AirlinePhase2\AirlinePhase2\obj\Debug\net10.0-windows\AirlinePhase2.csproj.AssemblyReference.cache
+M:\Junior\Database Systems\project\AirlinePhase2\AirlinePhase2\obj\Debug\net10.0-windows\AirlinePhase2.Form1.resources
+M:\Junior\Database Systems\project\AirlinePhase2\AirlinePhase2\obj\Debug\net10.0-windows\AirlinePhase2.csproj.GenerateResource.cache
+M:\Junior\Database Systems\project\AirlinePhase2\AirlinePhase2\obj\Debug\net10.0-windows\AirlinePhase2.GeneratedMSBuildEditorConfig.editorconfig
+M:\Junior\Database Systems\project\AirlinePhase2\AirlinePhase2\obj\Debug\net10.0-windows\AirlinePhase2.AssemblyInfoInputs.cache
+M:\Junior\Database Systems\project\AirlinePhase2\AirlinePhase2\obj\Debug\net10.0-windows\AirlinePhase2.AssemblyInfo.cs
+M:\Junior\Database Systems\project\AirlinePhase2\AirlinePhase2\obj\Debug\net10.0-windows\AirlinePhase2.csproj.CoreCompileInputs.cache
+M:\Junior\Database Systems\project\AirlinePhase2\AirlinePhase2\obj\Debug\net10.0-windows\AirlineP.94685897.Up2Date
+M:\Junior\Database Systems\project\AirlinePhase2\AirlinePhase2\obj\Debug\net10.0-windows\AirlinePhase2.dll
+M:\Junior\Database Systems\project\AirlinePhase2\AirlinePhase2\obj\Debug\net10.0-windows\refint\AirlinePhase2.dll
+M:\Junior\Database Systems\project\AirlinePhase2\AirlinePhase2\obj\Debug\net10.0-windows\AirlinePhase2.pdb
+M:\Junior\Database Systems\project\AirlinePhase2\AirlinePhase2\obj\Debug\net10.0-windows\AirlinePhase2.genruntimeconfig.cache
+M:\Junior\Database Systems\project\AirlinePhase2\AirlinePhase2\obj\Debug\net10.0-windows\ref\AirlinePhase2.dll
