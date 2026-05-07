@@ -13,15 +13,18 @@ namespace AirlinePhase2
         PassengerManagement PassengerM = new PassengerManagement();
         TicketBooking TicketM = new TicketBooking();
         FlightManagement FlightM = new FlightManagement();
+        Planes PlaneM = new Planes();
         public MainMenu()
         {
             PassengerM.FormClosed += (s, args) => Application.Exit();
             TicketM.FormClosed += (s, args) => Application.Exit();
             FlightM.FormClosed += (s, args) => Application.Exit();
+            PlaneM.FormClosed += (s, args) => Application.Exit();
 
             PassengerM.SetMainMenuReference(this);
             TicketM.SetMainMenuReference(this);
             FlightM.SetMainMenuReference(this);
+            PlaneM.SetMainMenuReference(this);
 
 
             InitializeComponent();
@@ -44,6 +47,13 @@ namespace AirlinePhase2
         private void FlightMenu_Click(object sender, EventArgs e)
         {
             FlightM.Show();
+
+            this.Hide();
+        }
+
+        private void PlanesMenu_Click(object sender, EventArgs e)
+        {
+            PlaneM.Show();
 
             this.Hide();
         }

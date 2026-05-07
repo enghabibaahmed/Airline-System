@@ -75,3 +75,4 @@ D:\WorkingSpace\Coding_WS\Airline-System\AirlinePhase2\obj\Debug\net10.0-windows
 D:\WorkingSpace\Coding_WS\Airline-System\AirlinePhase2\obj\Debug\net10.0-windows\AirlinePhase2.pdb
 D:\WorkingSpace\Coding_WS\Airline-System\AirlinePhase2\obj\Debug\net10.0-windows\AirlinePhase2.genruntimeconfig.cache
 D:\WorkingSpace\Coding_WS\Airline-System\AirlinePhase2\obj\Debug\net10.0-windows\ref\AirlinePhase2.dll
+D:\WorkingSpace\Coding_WS\Airline-System\AirlinePhase2\obj\Debug\net10.0-windows\AirlinePhase2.Planes.resources

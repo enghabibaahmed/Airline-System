@@ -10,6 +10,9 @@
     <Compile Update="PassengerManagement.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Planes.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="TicketBooking.cs">
       <SubType>Form</SubType>
     </Compile>

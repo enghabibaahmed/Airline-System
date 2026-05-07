@@ -65,6 +65,7 @@
             PlanesMenu.TabIndex = 2;
             PlanesMenu.Text = "Planes Management";
             PlanesMenu.UseVisualStyleBackColor = true;
+            PlanesMenu.Click += PlanesMenu_Click;
             // 
             // FlightMenu
             // 

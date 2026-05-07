@@ -77,8 +77,7 @@ CREATE TABLE Tickets (
     Payment_Date DATETIME,
     Payment_Method VARCHAR(50),
     Flight_Id INT FOREIGN KEY REFERENCES Flights(Flight_Id) ON DELETE CASCADE,
-    -- THE FIX IS HERE: No cascade on Seat_Id
-    Seat_Id INT FOREIGN KEY REFERENCES Seats(Seat_Id), 
+    Seat_Id INT FOREIGN KEY REFERENCES Seats(Seat_Id),
     National_Id VARCHAR(20) FOREIGN KEY REFERENCES Passengers(National_Id) ON DELETE CASCADE,
     User_ID INT FOREIGN KEY REFERENCES Users(User_ID) ON DELETE CASCADE
 );
@@ -172,7 +171,9 @@ INSERT INTO Flights (Flight_Id, Departure_Time, Arrival_Time, Origin, Destinatio
 (1009, '2026-06-09 16:00:00', '2026-06-09 18:00:00', 'Sharm El-Sheikh', 'Amman', 'Scheduled', 200.00, 109),
 (1010, '2026-06-10 11:00:00', '2026-06-10 16:00:00', 'Cairo', 'Berlin', 'Completed', 750.00, 110);
 
-
+-- ==========================================
+-- Auto-Generate Seats for all Planes
+-- ==========================================
 DECLARE @PlaneId INT, @Capacity INT;
 DECLARE PlaneCursor CURSOR FOR SELECT Plane_id, Total_Capacity FROM Planes;
 
@@ -209,7 +210,9 @@ END
 CLOSE PlaneCursor;
 DEALLOCATE PlaneCursor;
 
-
+-- ==========================================
+-- Map Pilots & Attendants
+-- ==========================================
 INSERT INTO Flight_Pilot_Map (Pilot_Id, Flight_Id) VALUES
 (1, 1001), (2, 1002), (3, 1003), (4, 1004), (5, 1005),
 (6, 1006), (7, 1007), (8, 1008), (9, 1009), (10, 1010);
@@ -218,7 +221,10 @@ INSERT INTO Flight_Attendant_Map (Flight_Att_Id, Flight_Id) VALUES
 (1, 1001), (2, 1002), (3, 1003), (4, 1004), (5, 1005),
 (6, 1006), (7, 1007), (8, 1008), (9, 1009), (10, 1010);
 
-
+-- ==========================================
+-- Tickets Data
+-- ==========================================
+-- Note: Seat IDs correspond correctly to the assigned Plane for each flight based on auto-generation sequence.
 INSERT INTO Tickets (Ticket_ID, Price, Baggage_Limit, Status, Payment_Date, Payment_Method, Flight_Id, Seat_Id, National_Id, User_ID) VALUES
 (5001, 450.00, 30, 'Confirmed', '2026-05-10', 'Credit Card', 1001, 1, '2301028', 1),   -- Plane 101
 (5002, 850.00, 40, 'Confirmed', '2026-05-11', 'Cash', 1002, 125, '2300282', 2),  -- Plane 103 (Starts at ID 281, let's use 285)
