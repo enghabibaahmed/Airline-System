@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AirlinePhase2")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bae2ae75eec711feadddd0b5388bc4121e30e694")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e01f94b7513c0f9deb8bf466a465d98d622ee6e8")]
 [assembly: System.Reflection.AssemblyProductAttribute("AirlinePhase2")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AirlinePhase2")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

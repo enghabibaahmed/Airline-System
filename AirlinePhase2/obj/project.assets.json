@@ -172,19 +172,24 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\yusuf\\.nuget\\packages\\": {}
+    "C:\\Users\\Alzah\\.nuget\\packages\\": {},
+    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\WorkingSpace\\Coding_WS\\Airline-System\\AirlinePhase2\\AirlinePhase2.csproj",
+      "projectUniqueName": "C:\\Users\\Alzah\\Airline-System\\AirlinePhase2\\AirlinePhase2.csproj",
       "projectName": "AirlinePhase2",
-      "projectPath": "D:\\WorkingSpace\\Coding_WS\\Airline-System\\AirlinePhase2\\AirlinePhase2.csproj",
-      "packagesPath": "C:\\Users\\yusuf\\.nuget\\packages\\",
-      "outputPath": "D:\\WorkingSpace\\Coding_WS\\Airline-System\\AirlinePhase2\\obj\\",
+      "projectPath": "C:\\Users\\Alzah\\Airline-System\\AirlinePhase2\\AirlinePhase2.csproj",
+      "packagesPath": "C:\\Users\\Alzah\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\Alzah\\Airline-System\\AirlinePhase2\\obj\\",
       "projectStyle": "PackageReference",
+      "fallbackFolders": [
+        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+      ],
       "configFilePaths": [
-        "C:\\Users\\yusuf\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\Alzah\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [

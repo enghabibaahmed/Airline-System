@@ -543,4 +543,20 @@ BEGIN
 
 END;
 GO
+-- This handles the specific Requirement: "Automatically change status to 'Delayed' if crew is canceled."
+CREATE OR ALTER PROCEDURE CancelCrewShift 
+    @FlightID INT, 
+    @CrewID INT, 
+    @Type VARCHAR(10) 
+AS
+BEGIN
+    -- 1. Remove the mapping
+    IF @Type = 'Pilot'
+        DELETE FROM Flight_Pilot_Map WHERE Flight_Id = @FlightID AND Pilot_Id = @CrewID;
+    ELSE
+        DELETE FROM Flight_Attendant_Map WHERE Flight_Id = @FlightID AND Flight_Att_Id = @CrewID;
 
+    -- 2. Requirement: Update Flight status to Delayed
+    UPDATE Flights SET Status = 'Delayed' WHERE Flight_Id = @FlightID;
+END;
+GO
