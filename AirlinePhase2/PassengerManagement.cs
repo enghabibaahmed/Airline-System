@@ -79,7 +79,6 @@ namespace AirlinePhase2
                 {
                     MessageBox.Show("Passenger and all associated tickets successfully deleted from the system.");
 
-                    // 3. REFRESH THE FORM HERE
                     ClearFields();
                 }
                 else
@@ -95,7 +94,6 @@ namespace AirlinePhase2
 
         private void ClearFields()
         {
-            // Clear all text boxes
             txtNationalId.Clear();
             txtPassport.Clear();
             txtNationality.Clear();
@@ -104,7 +102,6 @@ namespace AirlinePhase2
             txtEmail.Clear();
             txtPhone.Clear();
 
-            // Clear the DataGridView (so the deleted passenger's history disappears)
             if (dgvFlightHistory.DataSource != null)
             {
                 dgvFlightHistory.DataSource = null;
@@ -123,9 +120,8 @@ namespace AirlinePhase2
                 SqlConnection con = DatabaseHelper.GetConnection();
                 con.Open();
 
-                // 1. Call the Search Procedure
                 SqlCommand cmd = new SqlCommand("SearchPassenger", con);
-                cmd.CommandType = CommandType.StoredProcedure; // Tells C# this is a procedure
+                cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.Add(new SqlParameter("@Input", txtNationalId.Text));
 
                 SqlDataReader reader = cmd.ExecuteReader();
@@ -148,7 +144,6 @@ namespace AirlinePhase2
                 }
                 reader.Close();
 
-                // 2. Call the Flight History Procedure
                 SqlCommand cmdHistory = new SqlCommand("GetPassengerFlightHistory", con);
                 cmdHistory.CommandType = CommandType.StoredProcedure;
                 cmdHistory.Parameters.Add(new SqlParameter("@NationalID", txtNationalId.Text));
@@ -223,7 +218,6 @@ namespace AirlinePhase2
                 SqlConnection con = DatabaseHelper.GetConnection();
                 con.Open();
 
-                // Call the Update Procedure
                 SqlCommand cmd = new SqlCommand("UpdatePassenger", con);
                 cmd.CommandType = CommandType.StoredProcedure;
 
@@ -255,6 +249,8 @@ namespace AirlinePhase2
 
         private void btnMainMenu_Click(object sender, EventArgs e)
         {
+            ClearFields();
+
             if (mainMenu != null)
             {
                 mainMenu.Show();

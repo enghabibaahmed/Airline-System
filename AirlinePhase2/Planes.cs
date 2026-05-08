@@ -1,8 +1,10 @@
-﻿using System;
+﻿using AirlinePhase2.Utils;
+using System;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
 using System.Numerics;
+using AirlinePhase2.Utils;
 using System.Windows.Forms;
 
 namespace AirlinePhase2
@@ -10,9 +12,6 @@ namespace AirlinePhase2
     public partial class Planes : Form
     {
         private MainMenu mainMenu;
-
-        // Connection string 
-        private readonly string connectionString = @"Data Source=YOUSSEF\SQLEXPRESS;Initial Catalog=AirlineDB;Integrated Security=True";
 
         public Planes()
         {
@@ -31,7 +30,7 @@ namespace AirlinePhase2
 
             try
             {
-                using (SqlConnection conn = new SqlConnection(connectionString))
+                using (SqlConnection conn = DatabaseHelper.GetConnection())
                 {
                     string query = "SELECT * FROM Planes";
                     using (SqlCommand cmd = new SqlCommand(query, conn))
@@ -81,12 +80,10 @@ namespace AirlinePhase2
 
         private void textBox1_TextChanged(object sender, EventArgs e)
         {
-            // TextBox change event
         }
 
         private void button2_Click(object sender, EventArgs e)
         {
-            // Validate input
             if (string.IsNullOrWhiteSpace(txtPlaneId.Text) ||
                 string.IsNullOrWhiteSpace(txtPlaneModel.Text) ||
                 numCapacity.Value < 4)
@@ -95,27 +92,61 @@ namespace AirlinePhase2
                 return;
             }
 
+            int planeId = Convert.ToInt32(txtPlaneId.Text);
+            int capacity = (int)numCapacity.Value;
+
             try
             {
-                using (SqlConnection conn = new SqlConnection(connectionString))
+                using (SqlConnection conn = DatabaseHelper.GetConnection())
                 {
-                    // FIXED: Added space between Planes and VALUES
+                    conn.Open();
+
                     string query = @"INSERT INTO Planes VALUES (@id, @model, @capacity)";
                     using (SqlCommand cmd = new SqlCommand(query, conn))
                     {
-                        cmd.Parameters.AddWithValue("@id", txtPlaneId.Text);
+                        cmd.Parameters.AddWithValue("@id", planeId);
                         cmd.Parameters.AddWithValue("@model", txtPlaneModel.Text);
-                        cmd.Parameters.AddWithValue("@capacity", (int)numCapacity.Value);
-
-                        conn.Open();
+                        cmd.Parameters.AddWithValue("@capacity", capacity);
                         cmd.ExecuteNonQuery();
+                    }
+
+                    int nextSeatId = 1;
+                    using (SqlCommand cmdId = new SqlCommand("SELECT ISNULL(MAX(Seat_Id), 0) + 1 FROM Seats", conn))
+                    {
+                        nextSeatId = Convert.ToInt32(cmdId.ExecuteScalar());
+                    }
+
+                    int totalRows = capacity / 4;
+                    string[] letters = { "A", "B", "C", "D" };
+
+                    string insertSeatQuery = "INSERT INTO Seats (Seat_Id, Seat_Number, Class, Plane_id) VALUES (@seatId, @seatNum, @class, @pId)";
+                    using (SqlCommand cmdSeat = new SqlCommand(insertSeatQuery, conn))
+                    {
+                        cmdSeat.Parameters.Add("@seatId", SqlDbType.Int);
+                        cmdSeat.Parameters.Add("@seatNum", SqlDbType.VarChar);
+                        cmdSeat.Parameters.Add("@class", SqlDbType.VarChar);
+                        cmdSeat.Parameters.Add("@pId", SqlDbType.Int);
+
+                        for (int row = 1; row <= totalRows; row++)
+                        {
+                            string seatClass = (row <= 5) ? "Business" : "Economy";
+
+                            for (int col = 0; col < 4; col++)
+                            {
+                                cmdSeat.Parameters["@seatId"].Value = nextSeatId++;
+                                cmdSeat.Parameters["@seatNum"].Value = row.ToString() + letters[col];
+                                cmdSeat.Parameters["@class"].Value = seatClass;
+                                cmdSeat.Parameters["@pId"].Value = planeId;
+
+                                cmdSeat.ExecuteNonQuery();
+                            }
+                        }
                     }
                 }
 
                 LoadPlanes();
-                MessageBox.Show("Plane Added Successfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Plane and Seats Added Successfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                // Clear input fields
                 txtPlaneId.Clear();
                 txtPlaneModel.Clear();
                 numCapacity.Value = 4;
@@ -128,7 +159,6 @@ namespace AirlinePhase2
 
         private void panel1_Paint(object sender, PaintEventArgs e)
         {
-            // Panel paint event
         }
 
         private void btnDeletePlane_Click(object sender, EventArgs e)
@@ -142,23 +172,35 @@ namespace AirlinePhase2
             string selected = lstPlanes.SelectedItem.ToString();
             string id = selected.Split('-')[0].Trim();
 
-            // Confirmation dialog
             DialogResult result = MessageBox.Show(
-                "Are you sure you want to delete this plane and all its seats?",
+                "Are you sure you want to delete this plane? This will also delete ALL associated seats, flights, and booked tickets!",
                 "Confirm Deletion",
                 MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
+                MessageBoxIcon.Warning);
 
             if (result != DialogResult.Yes)
                 return;
 
             try
             {
-                using (SqlConnection conn = new SqlConnection(connectionString))
+                using (SqlConnection conn = DatabaseHelper.GetConnection())
                 {
                     conn.Open();
 
-                    // Delete associated seats FIRST (handles foreign key constraint)
+                    string delTickets = "DELETE FROM Tickets WHERE Flight_Id IN (SELECT Flight_Id FROM Flights WHERE Plane_id = @id)";
+                    using (SqlCommand cmd = new SqlCommand(delTickets, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@id", id);
+                        cmd.ExecuteNonQuery();
+                    }
+
+                    string delFlights = "DELETE FROM Flights WHERE Plane_id = @id";
+                    using (SqlCommand cmd = new SqlCommand(delFlights, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@id", id);
+                        cmd.ExecuteNonQuery();
+                    }
+
                     string deleteSeatsQuery = "DELETE FROM Seats WHERE Plane_id = @id";
                     using (SqlCommand cmd = new SqlCommand(deleteSeatsQuery, conn))
                     {
@@ -166,7 +208,6 @@ namespace AirlinePhase2
                         cmd.ExecuteNonQuery();
                     }
 
-                    // Then delete the plane
                     string deletePlaneQuery = "DELETE FROM Planes WHERE Plane_id = @id";
                     using (SqlCommand cmd = new SqlCommand(deletePlaneQuery, conn))
                     {
@@ -177,7 +218,7 @@ namespace AirlinePhase2
 
                 LoadPlanes();
                 panelSeats.Controls.Clear();
-                MessageBox.Show("Plane and associated seats deleted successfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Plane and all associated data deleted successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
@@ -218,12 +259,10 @@ namespace AirlinePhase2
 
                     int x;
 
-                    // LEFT SIDE
                     if (col < 2)
                     {
                         x = startX + (col * (seatWidth + gap));
                     }
-                    // RIGHT SIDE
                     else
                     {
                         x = startX + (col * (seatWidth + gap)) + aisleGap;
@@ -237,12 +276,10 @@ namespace AirlinePhase2
                     seat.ForeColor = Color.White;
                     seat.Font = new Font("Segoe UI", 10, FontStyle.Bold);
 
-                    // BUSINESS CLASS
                     if (row < 5)
                     {
                         seat.BackColor = Color.MediumPurple;
                     }
-                    // ECONOMY CLASS
                     else
                     {
                         seat.BackColor = Color.RoyalBlue;
@@ -277,9 +314,28 @@ namespace AirlinePhase2
         {
             if (mainMenu != null)
             {
+                ResetForm();
                 mainMenu.Show();
             }
             this.Hide();
+        }
+
+
+        private void ResetForm()
+        {
+            txtPlaneId.Clear();
+            txtPlaneModel.Clear();
+
+            if (numCapacity.Minimum <= 4)
+            {
+                numCapacity.Value = 4;
+            }
+
+            lstPlanes.ClearSelected();
+
+            panelSeats.Controls.Clear();
+
+            LoadPlanes();
         }
     }
 }
