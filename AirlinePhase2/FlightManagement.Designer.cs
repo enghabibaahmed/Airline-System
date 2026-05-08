@@ -25,6 +25,8 @@
             Origin = new DataGridViewTextBoxColumn();
             Destination = new DataGridViewTextBoxColumn();
             Plane_ID = new DataGridViewTextBoxColumn();
+            Flight_Att_Id = new DataGridViewTextBoxColumn();
+            Pilot_Id = new DataGridViewTextBoxColumn();
             Status = new DataGridViewTextBoxColumn();
             txtSearch = new TextBox();
             cmbStatus = new ComboBox();
@@ -71,7 +73,7 @@
             // dgvFlights
             // 
             dgvFlights.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvFlights.Columns.AddRange(new DataGridViewColumn[] { Flight_ID, Departure_Time, Arrival_Time, Origin, Destination, Plane_ID, Status });
+            dgvFlights.Columns.AddRange(new DataGridViewColumn[] { Flight_ID, Pilot_Id, Flight_Att_Id, Departure_Time, Arrival_Time, Origin, Destination, Plane_ID, Status });
             dgvFlights.Location = new Point(53, 60);
             dgvFlights.Name = "dgvFlights";
             dgvFlights.RowHeadersWidth = 51;
@@ -84,6 +86,20 @@
             Flight_ID.MinimumWidth = 6;
             Flight_ID.Name = "Flight_ID";
             Flight_ID.Width = 125;
+            // 
+            // Pilot_Id
+            // 
+            Pilot_Id.HeaderText = "Flight ID";
+            Pilot_Id.MinimumWidth = 6;
+            Pilot_Id.Name = "Flight_ID";
+            Pilot_Id.Width = 125;
+            // 
+            // Flight_Att_Id
+            // 
+            Flight_Att_Id.HeaderText = "Flight ID";
+            Flight_Att_Id.MinimumWidth = 6;
+            Flight_Att_Id.Name = "Flight_ID";
+            Flight_Att_Id.Width = 125;
             // 
             // Departure_Time
             // 
@@ -418,6 +434,8 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn Origin;
         private System.Windows.Forms.DataGridViewTextBoxColumn Destination;
         private System.Windows.Forms.DataGridViewTextBoxColumn Plane_ID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Pilot_Id;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Flight_Att_Id;
         private System.Windows.Forms.DataGridViewTextBoxColumn Status;
         private System.Windows.Forms.TextBox txtSearch;
         private System.Windows.Forms.ComboBox cmbStatus;

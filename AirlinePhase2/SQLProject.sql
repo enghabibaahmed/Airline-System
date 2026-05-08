@@ -174,27 +174,28 @@ INSERT INTO Flights (Flight_Id, Departure_Time, Arrival_Time, Origin, Destinatio
 -- ==========================================
 -- Auto-Generate Seats for all Planes
 -- ==========================================
-DECLARE @PlaneId INT, @Capacity INT;
-DECLARE PlaneCursor CURSOR FOR SELECT Plane_id, Total_Capacity FROM Planes;
-
-OPEN PlaneCursor;
-FETCH NEXT FROM PlaneCursor INTO @PlaneId, @Capacity;
-
+DECLARE @PlaneId INT;
+DECLARE @Capacity INT;
 DECLARE @SeatId INT = 1;
 
-WHILE @@FETCH_STATUS = 0
+SELECT @PlaneId = MIN(Plane_id) FROM Planes;
+
+WHILE @PlaneId IS NOT NULL
 BEGIN
+    SELECT @Capacity = Total_Capacity FROM Planes WHERE Plane_id = @PlaneId;
+
     DECLARE @TotalRows INT = @Capacity / 4; 
     DECLARE @CurrentRow INT = 1;
 
     WHILE @CurrentRow <= @TotalRows
     BEGIN
         DECLARE @Class VARCHAR(50);
+        
         IF @CurrentRow <= 5 
             SET @Class = 'Business';
         ELSE 
             SET @Class = 'Economy';
-
+        
         INSERT INTO Seats (Seat_Id, Seat_Number, Class, Plane_id) VALUES
         (@SeatId,     CAST(@CurrentRow AS VARCHAR) + 'A', @Class, @PlaneId),
         (@SeatId + 1, CAST(@CurrentRow AS VARCHAR) + 'B', @Class, @PlaneId),
@@ -205,10 +206,8 @@ BEGIN
         SET @CurrentRow = @CurrentRow + 1;
     END
 
-    FETCH NEXT FROM PlaneCursor INTO @PlaneId, @Capacity;
+    SELECT @PlaneId = MIN(Plane_id) FROM Planes WHERE Plane_id > @PlaneId;
 END
-CLOSE PlaneCursor;
-DEALLOCATE PlaneCursor;
 
 -- ==========================================
 -- Map Pilots & Attendants

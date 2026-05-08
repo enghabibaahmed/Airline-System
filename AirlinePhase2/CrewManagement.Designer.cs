@@ -75,9 +75,9 @@
             groupBox1.Controls.Add(txtPilotEmail);
             groupBox1.Controls.Add(txtPilotName);
             groupBox1.Controls.Add(txtPilotId);
-            groupBox1.Location = new Point(12, 12);
+            groupBox1.Location = new Point(12, 69);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(318, 437);
+            groupBox1.Size = new Size(513, 437);
             groupBox1.TabIndex = 0;
             groupBox1.TabStop = false;
             groupBox1.Text = "Pilot Management";
@@ -88,8 +88,9 @@
             dgvPilotRoster.Location = new Point(6, 232);
             dgvPilotRoster.Name = "dgvPilotRoster";
             dgvPilotRoster.RowHeadersWidth = 51;
-            dgvPilotRoster.Size = new Size(300, 188);
+            dgvPilotRoster.Size = new Size(501, 188);
             dgvPilotRoster.TabIndex = 2;
+            dgvPilotRoster.AllowUserToAddRows = false;
             // 
             // label3
             // 
@@ -207,9 +208,9 @@
             groupBox2.Controls.Add(txtAttEmail);
             groupBox2.Controls.Add(txtAttName);
             groupBox2.Controls.Add(txtAttId);
-            groupBox2.Location = new Point(368, 12);
+            groupBox2.Location = new Point(555, 69);
             groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(318, 437);
+            groupBox2.Size = new Size(513, 437);
             groupBox2.TabIndex = 1;
             groupBox2.TabStop = false;
             groupBox2.Text = "Flight Attendant Management";
@@ -220,8 +221,9 @@
             dgvAttRoster.Location = new Point(0, 232);
             dgvAttRoster.Name = "dgvAttRoster";
             dgvAttRoster.RowHeadersWidth = 51;
-            dgvAttRoster.Size = new Size(300, 188);
+            dgvAttRoster.Size = new Size(501, 188);
             dgvAttRoster.TabIndex = 40;
+            dgvAttRoster.AllowUserToAddRows = false;
             // 
             // label4
             // 
@@ -291,7 +293,7 @@
             button9.TabIndex = 30;
             button9.Text = "search";
             button9.UseVisualStyleBackColor = true;
-            button9.Click += this.button9_Click;
+            button9.Click += button9_Click;
             // 
             // button10
             // 
@@ -326,11 +328,11 @@
             // 
             // btnMainMenu
             // 
-            btnMainMenu.Location = new Point(694, 379);
+            btnMainMenu.Location = new Point(955, 25);
             btnMainMenu.Name = "btnMainMenu";
-            btnMainMenu.Size = new Size(94, 29);
+            btnMainMenu.Size = new Size(113, 38);
             btnMainMenu.TabIndex = 2;
-            btnMainMenu.Text = "main menu";
+            btnMainMenu.Text = "MainMenu";
             btnMainMenu.UseVisualStyleBackColor = true;
             btnMainMenu.Click += btnMainMenu_Click;
             // 
@@ -338,7 +340,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(1083, 517);
             Controls.Add(btnMainMenu);
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
