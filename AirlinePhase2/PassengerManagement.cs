@@ -63,13 +63,11 @@ namespace AirlinePhase2
                 SqlConnection con = DatabaseHelper.GetConnection();
                 con.Open();
 
-                // 1. FIRST: Delete all tickets associated with this passenger (to prevent Foreign Key crash)
                 string deleteTicketsQuery = "DELETE FROM Tickets WHERE National_Id = @NID";
                 SqlCommand cmdTickets = new SqlCommand(deleteTicketsQuery, con);
                 cmdTickets.Parameters.Add(new SqlParameter("@NID", txtNationalId.Text));
                 cmdTickets.ExecuteNonQuery();
 
-                // 2. SECOND: Now it is safe to delete the passenger
                 string deleteQuery = "DELETE FROM Passengers WHERE National_Id = @NID";
                 SqlCommand cmd = new SqlCommand(deleteQuery, con);
                 cmd.Parameters.Add(new SqlParameter("@NID", txtNationalId.Text));
@@ -196,7 +194,6 @@ namespace AirlinePhase2
                     SqlConnection con = DatabaseHelper.GetConnection();
                     con.Open();
 
-                    // Call the Cancel Ticket Procedure
                     SqlCommand cmd = new SqlCommand("CancelTicket", con);
                     cmd.CommandType = CommandType.StoredProcedure;
                     cmd.Parameters.Add(new SqlParameter("@TID", selectedTicket));
@@ -206,7 +203,6 @@ namespace AirlinePhase2
 
                     MessageBox.Show("Flight cancelled successfully.");
 
-                    // Automatically click the Search button to refresh the grid!
                     btnSearch.PerformClick();
                 }
                 else

@@ -767,75 +767,66 @@ namespace AirlinePhase2
                 {
                     conn.Open();
 
-                    using (SqlTransaction transaction = conn.BeginTransaction())
+                    // 1. Create User if needed
+                    if (isPendingNewUser)
                     {
-                        try
-                        {
-                            if (isPendingNewUser)
-                            {
-                                var cmdGetUserId = new SqlCommand("SELECT ISNULL(MAX(User_ID), 0) FROM Users", conn, transaction);
-                                object resultUser = cmdGetUserId.ExecuteScalar();
-                                currentUserId = Convert.ToInt32(resultUser) + 1;
+                        var cmdGetUserId = new SqlCommand("SELECT ISNULL(MAX(User_ID), 0) FROM Users", conn);
+                        object resultUser = cmdGetUserId.ExecuteScalar();
+                        currentUserId = Convert.ToInt32(resultUser) + 1;
 
-                                var insertUserCmd = new SqlCommand("INSERT INTO Users (User_ID, Name, Email, Phone_No) VALUES (@id, @name, @email, @phone)", conn, transaction);
-                                insertUserCmd.Parameters.AddWithValue("@id", currentUserId);
-                                insertUserCmd.Parameters.AddWithValue("@name", pendingUserName);
-                                insertUserCmd.Parameters.AddWithValue("@email", pendingUserEmail);
-                                insertUserCmd.Parameters.AddWithValue("@phone", pendingUserPhone);
+                        var insertUserCmd = new SqlCommand("INSERT INTO Users (User_ID, Name, Email, Phone_No) VALUES (@id, @name, @email, @phone)", conn);
+                        insertUserCmd.Parameters.AddWithValue("@id", currentUserId);
+                        insertUserCmd.Parameters.AddWithValue("@name", pendingUserName);
+                        insertUserCmd.Parameters.AddWithValue("@email", pendingUserEmail);
+                        insertUserCmd.Parameters.AddWithValue("@phone", pendingUserPhone);
 
-                                insertUserCmd.ExecuteNonQuery();
+                        insertUserCmd.ExecuteNonQuery();
 
-                                isPendingNewUser = false;
-                            }
-
-                            int nextTicketId = 5001;
-                            var cmdGetId = new SqlCommand("SELECT ISNULL(MAX(Ticket_ID), 5000) FROM Tickets", conn, transaction);
-                            object result = cmdGetId.ExecuteScalar();
-                            if (result != null && result != DBNull.Value)
-                            {
-                                nextTicketId = Convert.ToInt32(result) + 1;
-                            }
-
-                            foreach (var item in cartItems)
-                            {
-                                int baggageLimit = item.SeatClass.Contains("Business") ? 40 : 30;
-
-                                string insertSql = @"
-                                    INSERT INTO Tickets 
-                                    (Ticket_ID, Price, Baggage_Limit, Payment_Date, Payment_Method, Flight_Id, Seat_Id, National_Id, User_ID) 
-                                    VALUES 
-                                    (@ticketId, @price, @baggage, @payDate, @payMethod, @flightId, @seatId, @nationalId, @userId)";
-
-                                var cmdInsert = new SqlCommand(insertSql, conn, transaction);
-                                cmdInsert.Parameters.AddWithValue("@ticketId", nextTicketId);
-                                cmdInsert.Parameters.AddWithValue("@price", item.Price);
-                                cmdInsert.Parameters.AddWithValue("@baggage", baggageLimit);
-                                cmdInsert.Parameters.AddWithValue("@payDate", DateTime.Now);
-                                cmdInsert.Parameters.AddWithValue("@payMethod", paymentMethod);
-                                cmdInsert.Parameters.AddWithValue("@flightId", selectedFlightId);
-                                cmdInsert.Parameters.AddWithValue("@seatId", item.SeatId);
-                                cmdInsert.Parameters.AddWithValue("@nationalId", item.NationalId);
-                                cmdInsert.Parameters.AddWithValue("@userId", currentUserId);
-
-                                cmdInsert.ExecuteNonQuery();
-
-                                nextTicketId++;
-                            }
-
-                            transaction.Commit();
-
-                            MessageBox.Show($"Successfully booked {cartItems.Count} ticket(s)!", "Booking Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                            ResetForm();
-                            if (mainMenu != null) mainMenu.Show();
-                            this.Hide();
-                        }
-                        catch (Exception innerEx)
-                        {
-                            transaction.Rollback();
-                            throw new Exception("Transaction failed. No tickets were saved. Detail: " + innerEx.Message);
-                        }
+                        isPendingNewUser = false;
                     }
+
+                    // 2. Get Next Ticket ID
+                    int nextTicketId = 5001;
+                    var cmdGetId = new SqlCommand("SELECT ISNULL(MAX(Ticket_ID), 5000) FROM Tickets", conn);
+                    object result = cmdGetId.ExecuteScalar();
+                    if (result != null && result != DBNull.Value)
+                    {
+                        nextTicketId = Convert.ToInt32(result) + 1;
+                    }
+
+                    // 3. Insert all cart items
+                    foreach (var item in cartItems)
+                    {
+                        int baggageLimit = item.SeatClass.Contains("Business") ? 40 : 30;
+
+                        string insertSql = @"
+                            INSERT INTO Tickets 
+                            (Ticket_ID, Price, Baggage_Limit, Payment_Date, Payment_Method, Flight_Id, Seat_Id, National_Id, User_ID) 
+                            VALUES 
+                            (@ticketId, @price, @baggage, @payDate, @payMethod, @flightId, @seatId, @nationalId, @userId)";
+
+                        var cmdInsert = new SqlCommand(insertSql, conn);
+                        cmdInsert.Parameters.AddWithValue("@ticketId", nextTicketId);
+                        cmdInsert.Parameters.AddWithValue("@price", item.Price);
+                        cmdInsert.Parameters.AddWithValue("@baggage", baggageLimit);
+                        cmdInsert.Parameters.AddWithValue("@payDate", DateTime.Now);
+                        cmdInsert.Parameters.AddWithValue("@payMethod", paymentMethod);
+                        cmdInsert.Parameters.AddWithValue("@flightId", selectedFlightId);
+                        cmdInsert.Parameters.AddWithValue("@seatId", item.SeatId);
+                        cmdInsert.Parameters.AddWithValue("@nationalId", item.NationalId);
+                        cmdInsert.Parameters.AddWithValue("@userId", currentUserId);
+
+                        cmdInsert.ExecuteNonQuery();
+
+                        nextTicketId++;
+                    }
+
+                    // 4. Finish up
+                    MessageBox.Show($"Successfully booked {cartItems.Count} ticket(s)!", "Booking Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                    ResetForm();
+                    if (mainMenu != null) mainMenu.Show();
+                    this.Hide();
                 }
             }
             catch (Exception ex)
