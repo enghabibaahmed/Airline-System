@@ -56,6 +56,7 @@
             CrewMenu.TabIndex = 1;
             CrewMenu.Text = "Crew Management";
             CrewMenu.UseVisualStyleBackColor = true;
+            CrewMenu.Click += CrewMenu_Click;
             // 
             // PlanesMenu
             // 

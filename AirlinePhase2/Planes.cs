@@ -1,8 +1,10 @@
-﻿using System;
+﻿using AirlinePhase2.Utils;
+using System;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
 using System.Numerics;
+using AirlinePhase2.Utils;
 using System.Windows.Forms;
 
 namespace AirlinePhase2
@@ -12,7 +14,7 @@ namespace AirlinePhase2
         private MainMenu mainMenu;
 
         // Connection string 
-        private readonly string connectionString = @"Data Source=YOUSSEF\SQLEXPRESS;Initial Catalog=AirlineDB;Integrated Security=True";
+        private readonly string connectionString = @"Data Source=ALZAHDY2023\MSSQL;Initial Catalog=AirlineDB;Integrated Security=True";
 
         public Planes()
         {
@@ -31,7 +33,7 @@ namespace AirlinePhase2
 
             try
             {
-                using (SqlConnection conn = new SqlConnection(connectionString))
+                using (SqlConnection conn = DatabaseHelper.GetConnection())
                 {
                     string query = "SELECT * FROM Planes";
                     using (SqlCommand cmd = new SqlCommand(query, conn))
@@ -97,7 +99,7 @@ namespace AirlinePhase2
 
             try
             {
-                using (SqlConnection conn = new SqlConnection(connectionString))
+                using (SqlConnection conn = DatabaseHelper.GetConnection())
                 {
                     // FIXED: Added space between Planes and VALUES
                     string query = @"INSERT INTO Planes VALUES (@id, @model, @capacity)";
@@ -154,7 +156,7 @@ namespace AirlinePhase2
 
             try
             {
-                using (SqlConnection conn = new SqlConnection(connectionString))
+                using (SqlConnection conn = DatabaseHelper.GetConnection())
                 {
                     conn.Open();
 

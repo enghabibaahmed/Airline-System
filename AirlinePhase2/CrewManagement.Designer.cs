@@ -139,7 +139,7 @@
             btnPilotDelete.TabIndex = 32;
             btnPilotDelete.Text = "delete";
             btnPilotDelete.UseVisualStyleBackColor = true;
-            btnPilotDelete.Click += button4_Click;
+            btnPilotDelete.Click += btnPilotDelete_Click;
             // 
             // btnPilotUpdate
             // 

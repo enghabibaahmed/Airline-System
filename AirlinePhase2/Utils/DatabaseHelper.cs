@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Data.SqlClient;
+﻿using System.Data.SqlClient;
 
 namespace AirlinePhase2.Utils
 {
@@ -9,7 +6,7 @@ namespace AirlinePhase2.Utils
     {
         public static SqlConnection GetConnection()
         {
-            return new SqlConnection("Data Source=YOUSSEF\\SQLEXPRESS;Initial Catalog=AirlineDB;Integrated Security=SSPI");
+            return new SqlConnection(@"Data Source=ALZAHDY2023\MSSQL;Initial Catalog=AirlineDB;Integrated Security=True");
         }
     }
 }
