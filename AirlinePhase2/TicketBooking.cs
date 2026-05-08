@@ -541,8 +541,8 @@ namespace AirlinePhase2
                 {
                     conn.Open();
 
-                    var cmd = new SqlCommand(@"SELECT National_Id, Name, Passport_No, Gender, Phone_No, Nationality FROM Passengers WHERE Passport_No = @passport", conn);
-                    cmd.Parameters.AddWithValue("@passport", passportNumber);
+                    var cmd = new SqlCommand(@"SELECT National_Id, Name, Passport_No, Gender, Phone_No, Nationality FROM Passengers WHERE National_Id = @national_id", conn);
+                    cmd.Parameters.AddWithValue("@national_id", passportNumber);
 
                     using (var reader = cmd.ExecuteReader())
                     {

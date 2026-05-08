@@ -2,7 +2,7 @@
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
-using System.Windows.Forms; 
+using System.Windows.Forms;
 
 namespace AirlinePhase2
 {
@@ -50,16 +50,16 @@ namespace AirlinePhase2
         }
 
 
-        //==========================================
-        // LOAD ALL FLIGHTS
-        //==========================================
         private void LoadFlights()
         {
             using (SqlConnection con = new SqlConnection(conStr))
             {
-                string query = @"SELECT Flight_Id, Departure_Time, Arrival_Time, Origin, Destination, Plane_id, Status
-                                 FROM Flights
-                                 ORDER BY Departure_Time DESC";
+                string query = @"SELECT F.Flight_Id, F.Departure_Time, F.Arrival_Time, F.Origin, F.Destination, F.Plane_id, F.Status, F.Base_Price,
+                                        FP.Pilot_Id, FA.Flight_Att_Id
+                                 FROM Flights F
+                                 LEFT JOIN Flight_Pilot_Map FP ON F.Flight_Id = FP.Flight_Id
+                                 LEFT JOIN Flight_Attendant_Map FA ON F.Flight_Id = FA.Flight_Id
+                                 ORDER BY F.Departure_Time DESC";
 
                 SqlDataAdapter da = new SqlDataAdapter(query, con);
                 DataTable dt = new DataTable();
@@ -71,28 +71,32 @@ namespace AirlinePhase2
                 {
                     dgvFlights.Rows.Add(
                         row["Flight_Id"],
+                        row["Pilot_Id"] != DBNull.Value ? row["Pilot_Id"] : "None",
+                        row["Flight_Att_Id"] != DBNull.Value ? row["Flight_Att_Id"] : "None",
                         Convert.ToDateTime(row["Departure_Time"]),
                         Convert.ToDateTime(row["Arrival_Time"]),
                         row["Origin"],
                         row["Destination"],
                         row["Plane_id"],
-                        row["Status"]
+                        row["Status"],
+                        row["Base_Price"]
                     );
                 }
             }
         }
 
-        //==========================================
-        // SEARCH BY FLIGHT ID
-        //==========================================
+
         private void txtSearch_TextChanged(object sender, EventArgs e)
         {
             using (SqlConnection con = new SqlConnection(conStr))
             {
-                string query = @"SELECT Flight_Id, Departure_Time, Arrival_Time, Origin, Destination, Plane_id, Status
-                                 FROM Flights
-                                 WHERE CAST(Flight_Id AS VARCHAR) LIKE @id
-                                 ORDER BY Departure_Time DESC";
+                string query = @"SELECT F.Flight_Id, F.Departure_Time, F.Arrival_Time, F.Origin, F.Destination, F.Plane_id, F.Status, F.Base_Price,
+                                        FP.Pilot_Id, FA.Flight_Att_Id
+                                 FROM Flights F
+                                 LEFT JOIN Flight_Pilot_Map FP ON F.Flight_Id = FP.Flight_Id
+                                 LEFT JOIN Flight_Attendant_Map FA ON F.Flight_Id = FA.Flight_Id
+                                 WHERE CAST(F.Flight_Id AS VARCHAR) LIKE @id
+                                 ORDER BY F.Departure_Time DESC";
 
                 SqlDataAdapter da = new SqlDataAdapter(query, con);
                 da.SelectCommand.Parameters.AddWithValue("@id", "%" + txtSearch.Text + "%");
@@ -106,20 +110,21 @@ namespace AirlinePhase2
                 {
                     dgvFlights.Rows.Add(
                         row["Flight_Id"],
+                        row["Pilot_Id"] != DBNull.Value ? row["Pilot_Id"] : "None",
+                        row["Flight_Att_Id"] != DBNull.Value ? row["Flight_Att_Id"] : "None",
                         Convert.ToDateTime(row["Departure_Time"]),
                         Convert.ToDateTime(row["Arrival_Time"]),
                         row["Origin"],
                         row["Destination"],
                         row["Plane_id"],
-                        row["Status"]
+                        row["Status"],
+                        row["Base_Price"]
                     );
                 }
             }
         }
 
-        //==========================================
-        // FILTER BY STATUS
-        //==========================================
+
         private void cmbStatus_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (cmbStatus.SelectedIndex == -1)
@@ -130,10 +135,13 @@ namespace AirlinePhase2
 
             using (SqlConnection con = new SqlConnection(conStr))
             {
-                string query = @"SELECT Flight_Id, Departure_Time, Arrival_Time, Origin, Destination, Plane_id, Status
-                                 FROM Flights
-                                 WHERE Status = @st
-                                 ORDER BY Departure_Time DESC";
+                string query = @"SELECT F.Flight_Id, F.Departure_Time, F.Arrival_Time, F.Origin, F.Destination, F.Plane_id, F.Status, F.Base_Price,
+                                        FP.Pilot_Id, FA.Flight_Att_Id
+                                 FROM Flights F
+                                 LEFT JOIN Flight_Pilot_Map FP ON F.Flight_Id = FP.Flight_Id
+                                 LEFT JOIN Flight_Attendant_Map FA ON F.Flight_Id = FA.Flight_Id
+                                 WHERE F.Status = @st
+                                 ORDER BY F.Departure_Time DESC";
 
                 SqlDataAdapter da = new SqlDataAdapter(query, con);
                 da.SelectCommand.Parameters.AddWithValue("@st", cmbStatus.Text);
@@ -147,20 +155,21 @@ namespace AirlinePhase2
                 {
                     dgvFlights.Rows.Add(
                         row["Flight_Id"],
+                        row["Pilot_Id"] != DBNull.Value ? row["Pilot_Id"] : "None",
+                        row["Flight_Att_Id"] != DBNull.Value ? row["Flight_Att_Id"] : "None",
                         Convert.ToDateTime(row["Departure_Time"]),
                         Convert.ToDateTime(row["Arrival_Time"]),
                         row["Origin"],
                         row["Destination"],
                         row["Plane_id"],
-                        row["Status"]
+                        row["Status"],
+                        row["Base_Price"]
                     );
                 }
             }
         }
 
-        //==========================================
-        // WHEN SELECT FLIGHT
-        //==========================================
+
         private void dgvFlights_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex >= 0)
@@ -169,98 +178,198 @@ namespace AirlinePhase2
 
                 selectedFlightId = Convert.ToInt32(row.Cells[0].Value);
 
-                txtOrigin.Text = row.Cells[3].Value.ToString();
-                txtDest.Text = row.Cells[4].Value.ToString();
-                dtpDeparture.Value = Convert.ToDateTime(row.Cells[1].Value);
-                dtpArrival.Value = Convert.ToDateTime(row.Cells[2].Value);
+                dtpDeparture.Value = Convert.ToDateTime(row.Cells[3].Value);
+                dtpArrival.Value = Convert.ToDateTime(row.Cells[4].Value);
+                txtOrigin.Text = row.Cells[5].Value.ToString();
+                txtDest.Text = row.Cells[6].Value.ToString();
+
+                if (row.Cells[1].Value != null && row.Cells[1].Value.ToString() != "None")
+                {
+                    txtModifyPilot.Text = row.Cells[1].Value.ToString();
+                }
+                else
+                {
+                    txtModifyPilot.Text = "New Pilot ID";
+                }
+
+                if (row.Cells[2].Value != null && row.Cells[2].Value.ToString() != "None")
+                {
+                    txtModifyAttendant.Text = row.Cells[2].Value.ToString();
+                }
+                else
+                {
+                    txtModifyAttendant.Text = "New Attendant ID";
+                }
+
+                if (row.Cells[8].Value != null)
+                {
+                    cmbModifyStatus.Text = row.Cells[8].Value.ToString();
+                }
+
+                if (row.Cells[9].Value != null)
+                {
+                    txtModifyBasePrice.Text = row.Cells[9].Value.ToString();
+                }
+                else
+                {
+                    txtModifyBasePrice.Text = "Base Price";
+                }
 
                 DrawSeatMap(selectedFlightId);
             }
         }
 
-        //==========================================
-        // MAIN MENU BUTTON
-        //==========================================
+
         private void btnMainMenu_Click(object sender, EventArgs e)
         {
             if (mainMenu != null)
             {
+                ResetForm();
                 mainMenu.Show();
             }
             this.Hide();
         }
-        //==========================================
-        // UPDATE FLIGHT
-        //==========================================
+
+        private void ResetForm()
+        {
+            selectedFlightId = -1;
+
+            txtSearch.TextChanged -= txtSearch_TextChanged;
+            cmbStatus.SelectedIndexChanged -= cmbStatus_SelectedIndexChanged;
+
+            txtSearch.Text = "Search Flight ID...";
+            cmbStatus.SelectedIndex = -1;
+
+            txtSearch.TextChanged += txtSearch_TextChanged;
+            cmbStatus.SelectedIndexChanged += cmbStatus_SelectedIndexChanged;
+
+            txtOrigin.Text = "Origin (Immutable)";
+            txtDest.Text = "Dest (Immutable)";
+            dtpDeparture.Value = DateTime.Now;
+            dtpArrival.Value = DateTime.Now;
+            txtModifyPilot.Text = "New Pilot ID";
+            txtModifyAttendant.Text = "New Attendant ID";
+            cmbModifyStatus.SelectedIndex = -1;
+            cmbModifyStatus.Text = "Modify Status";
+            txtModifyBasePrice.Text = "Base Price";
+
+            txtNewPlane.Text = "Plane ID";
+            txtNewPilot.Text = "Pilot ID";
+            txtNewAttendant.Text = "Attendant ID";
+            txtNewBasePrice.Text = "Base Price";
+            txtNewOrigin.Text = "Origin";
+            txtNewDest.Text = "Destination";
+            dtpNewDeparture.Value = DateTime.Now;
+            dtpNewArrival.Value = DateTime.Now;
+
+            pnlSeatMap.Controls.Clear();
+            lblPassName.Text = "Passenger Name: -";
+            lblPassPassport.Text = "Passport No: -";
+            lblPassPhone.Text = "Phone: -";
+            lblUserName.Text = "Booked By (User): -";
+            lblUserEmail.Text = "User Email: -";
+
+            LoadFlights();
+        }
+
+
         private void btnUpdate_Click(object sender, EventArgs e)
         {
             if (selectedFlightId == -1)
             {
-                MessageBox.Show("Select a flight first.");
+                MessageBox.Show("Select a flight first.", "Selection Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            using (SqlConnection con = new SqlConnection(conStr))
+            string priceInput = txtModifyBasePrice.Text.Trim();
+            if (!decimal.TryParse(priceInput, out decimal basePrice))
             {
-                con.Open();
+                MessageBox.Show("Please enter a valid numeric Base Price.", "Input Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
-                string status = "";
-
-                SqlCommand check = new SqlCommand("SELECT Status FROM Flights WHERE Flight_Id=@id", con);
-                check.Parameters.AddWithValue("@id", selectedFlightId);
-                status = check.ExecuteScalar().ToString();
-
-                if (status != "Scheduled" && status != "Delayed")
+            try
+            {
+                using (SqlConnection con = new SqlConnection(conStr))
                 {
-                    MessageBox.Show("Only Scheduled or Delayed flights can be modified.");
-                    return;
+                    con.Open();
+
+                    string updateFlight = @"UPDATE Flights
+                                           SET Departure_Time=@dep,
+                                               Arrival_Time=@arr,
+                                               Status=@status,
+                                               Base_Price=@price
+                                           WHERE Flight_Id=@id";
+
+                    SqlCommand cmd = new SqlCommand(updateFlight, con);
+                    cmd.Parameters.AddWithValue("@dep", dtpDeparture.Value);
+                    cmd.Parameters.AddWithValue("@arr", dtpArrival.Value);
+                    cmd.Parameters.AddWithValue("@status", cmbModifyStatus.Text);
+                    cmd.Parameters.AddWithValue("@price", basePrice);
+                    cmd.Parameters.AddWithValue("@id", selectedFlightId);
+                    cmd.ExecuteNonQuery();
+
+                    string pilotInput = txtModifyPilot.Text.Trim();
+                    if (!string.IsNullOrEmpty(pilotInput) && pilotInput != "New Pilot ID")
+                    {
+                        if (!int.TryParse(pilotInput, out int pilotId))
+                        {
+                            MessageBox.Show("Please enter a valid numeric Pilot ID.", "Input Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            return;
+                        }
+
+                        SqlCommand delPilot = new SqlCommand("DELETE FROM Flight_Pilot_Map WHERE Flight_Id=@id", con);
+                        delPilot.Parameters.AddWithValue("@id", selectedFlightId);
+                        delPilot.ExecuteNonQuery();
+
+                        SqlCommand addPilot = new SqlCommand("INSERT INTO Flight_Pilot_Map VALUES(@p,@f)", con);
+                        addPilot.Parameters.AddWithValue("@p", pilotId);
+                        addPilot.Parameters.AddWithValue("@f", selectedFlightId);
+                        addPilot.ExecuteNonQuery();
+                    }
+
+                    string attInput = txtModifyAttendant.Text.Trim();
+                    if (!string.IsNullOrEmpty(attInput) && attInput != "New Attendant ID")
+                    {
+                        if (!int.TryParse(attInput, out int attId))
+                        {
+                            MessageBox.Show("Please enter a valid numeric Attendant ID.", "Input Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            return;
+                        }
+
+                        SqlCommand delAtt = new SqlCommand("DELETE FROM Flight_Attendant_Map WHERE Flight_Id=@id", con);
+                        delAtt.Parameters.AddWithValue("@id", selectedFlightId);
+                        delAtt.ExecuteNonQuery();
+
+                        SqlCommand addAtt = new SqlCommand("INSERT INTO Flight_Attendant_Map VALUES(@a,@f)", con);
+                        addAtt.Parameters.AddWithValue("@a", attId);
+                        addAtt.Parameters.AddWithValue("@f", selectedFlightId);
+                        addAtt.ExecuteNonQuery();
+                    }
+
+                    MessageBox.Show("Flight updated successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    LoadFlights();
                 }
-
-                string updateFlight = @"UPDATE Flights
-                                       SET Departure_Time=@dep,
-                                           Arrival_Time=@arr
-                                       WHERE Flight_Id=@id";
-
-                SqlCommand cmd = new SqlCommand(updateFlight, con);
-                cmd.Parameters.AddWithValue("@dep", dtpDeparture.Value);
-                cmd.Parameters.AddWithValue("@arr", dtpArrival.Value);
-                cmd.Parameters.AddWithValue("@id", selectedFlightId);
-                cmd.ExecuteNonQuery();
-
-                // Update Pilot Mapping
-                if (txtModifyPilot.Text != "")
+            }
+            catch (SqlException ex)
+            {
+                if (ex.Number == 547)
                 {
-                    SqlCommand delPilot = new SqlCommand("DELETE FROM Flight_Pilot_Map WHERE Flight_Id=@id", con);
-                    delPilot.Parameters.AddWithValue("@id", selectedFlightId);
-                    delPilot.ExecuteNonQuery();
-
-                    SqlCommand addPilot = new SqlCommand("INSERT INTO Flight_Pilot_Map VALUES(@p,@f)", con);
-                    addPilot.Parameters.AddWithValue("@p", txtModifyPilot.Text);
-                    addPilot.Parameters.AddWithValue("@f", selectedFlightId);
-                    addPilot.ExecuteNonQuery();
+                    MessageBox.Show("The Pilot ID or Attendant ID you entered does not exist in the database. Please verify the IDs and try again.", "Invalid ID", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
-
-                // Update Attendant Mapping
-                if (txtModifyAttendant.Text != "")
+                else
                 {
-                    SqlCommand delAtt = new SqlCommand("DELETE FROM Flight_Attendant_Map WHERE Flight_Id=@id", con);
-                    delAtt.Parameters.AddWithValue("@id", selectedFlightId);
-                    delAtt.ExecuteNonQuery();
-
-                    SqlCommand addAtt = new SqlCommand("INSERT INTO Flight_Attendant_Map VALUES(@a,@f)", con);
-                    addAtt.Parameters.AddWithValue("@a", txtModifyAttendant.Text);
-                    addAtt.Parameters.AddWithValue("@f", selectedFlightId);
-                    addAtt.ExecuteNonQuery();
+                    MessageBox.Show("Database error: " + ex.Message, "SQL Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
-
-                MessageBox.Show("Flight updated successfully.");
-                LoadFlights();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("An unexpected error occurred: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        //==========================================
-        // DELETE FLIGHT
-        //==========================================
+
+
         private void btnDelete_Click(object sender, EventArgs e)
         {
             if (selectedFlightId == -1)
@@ -307,9 +416,7 @@ namespace AirlinePhase2
             }
         }
 
-        //==========================================
-        // AUTO DELAY CHECK
-        //==========================================
+
         private void AutoDelayCheck()
         {
             using (SqlConnection con = new SqlConnection(conStr))
@@ -336,9 +443,9 @@ namespace AirlinePhase2
                 cmd.ExecuteNonQuery();
             }
         }
-        //==========================================
-        // CHECK IF RESOURCE AVAILABLE
-        //==========================================
+
+
+
         private bool IsResourceBusy(string tableName, string fieldName, int resourceId, DateTime newDep, DateTime newArr)
         {
             using (SqlConnection con = new SqlConnection(conStr))
@@ -381,9 +488,8 @@ namespace AirlinePhase2
             }
         }
 
-        //==========================================
-        // GENERATE NEW FLIGHT ID
-        //==========================================
+
+
         private int GenerateFlightId()
         {
             using (SqlConnection con = new SqlConnection(conStr))
@@ -394,9 +500,8 @@ namespace AirlinePhase2
             }
         }
 
-        //==========================================
-        // SCHEDULE NEW FLIGHT
-        //==========================================
+
+
         private void btnSchedule_Click(object sender, EventArgs e)
         {
             try
@@ -404,6 +509,12 @@ namespace AirlinePhase2
                 int planeId = Convert.ToInt32(txtNewPlane.Text);
                 int pilotId = Convert.ToInt32(txtNewPilot.Text);
                 int attId = Convert.ToInt32(txtNewAttendant.Text);
+
+                if (!decimal.TryParse(txtNewBasePrice.Text, out decimal basePrice))
+                {
+                    MessageBox.Show("Please enter a valid numeric Base Price.", "Input Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
 
                 DateTime dep = dtpNewDeparture.Value;
                 DateTime arr = dtpNewArrival.Value;
@@ -438,8 +549,8 @@ namespace AirlinePhase2
                 {
                     con.Open();
 
-                    string insertFlight = @"INSERT INTO Flights
-                                            VALUES(@id,@dep,@arr,@or,@des,'Scheduled',@plane)";
+                    string insertFlight = @"INSERT INTO Flights (Flight_Id, Departure_Time, Arrival_Time, Origin, Destination, Status, Base_Price, Plane_id)
+                                    VALUES(@id, @dep, @arr, @or, @des, 'Scheduled', @price, @plane)";
 
                     SqlCommand cmd1 = new SqlCommand(insertFlight, con);
                     cmd1.Parameters.AddWithValue("@id", newFlightId);
@@ -447,6 +558,7 @@ namespace AirlinePhase2
                     cmd1.Parameters.AddWithValue("@arr", arr);
                     cmd1.Parameters.AddWithValue("@or", txtNewOrigin.Text);
                     cmd1.Parameters.AddWithValue("@des", txtNewDest.Text);
+                    cmd1.Parameters.AddWithValue("@price", basePrice);
                     cmd1.Parameters.AddWithValue("@plane", planeId);
                     cmd1.ExecuteNonQuery();
 
@@ -465,14 +577,23 @@ namespace AirlinePhase2
 
                 LoadFlights();
             }
-            catch
+            catch (FormatException)
             {
-                MessageBox.Show("Please enter valid IDs.");
+                MessageBox.Show("Please enter valid numeric IDs for Plane, Pilot, and Attendant.", "Input Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show("Database error: " + ex.Message, "SQL Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("An unexpected error occurred: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-        //==========================================
-        // DRAW DYNAMIC SEAT MAP
-        //==========================================
+
+
+
+
         private void DrawSeatMap(int flightId)
         {
             pnlSeatMap.Controls.Clear();
@@ -550,9 +671,8 @@ namespace AirlinePhase2
             }
         }
 
-        //==========================================
-        // CLICK OCCUPIED SEAT
-        //==========================================
+
+
         private void OccupiedSeat_Click(object sender, EventArgs e)
         {
             Button clickedSeat = (Button)sender;

@@ -17,8 +17,27 @@ namespace AirlinePhase2
 
         private void btnMainMenu_Click(object sender, EventArgs e)
         {
+            if (mainMenu != null)
+            {
+                ResetForm();
+                mainMenu.Show();
+            }
             this.Hide();
-            mainMenu?.Show();
+        }
+
+        private void ResetForm()
+        {
+            txtPilotId.Clear();
+            txtPilotName.Clear();
+            txtPilotEmail.Clear();
+
+            dgvPilotRoster.DataSource = null;
+
+            txtAttId.Clear();
+            txtAttName.Clear();
+            txtAttEmail.Clear();
+
+            dgvAttRoster.DataSource = null;
         }
 
         public CrewManagement()
@@ -28,12 +47,10 @@ namespace AirlinePhase2
 
         private void CrewManagement_Load(object sender, EventArgs e)
         {
-            // Make sure grids auto-generate columns
             dgvPilotRoster.AutoGenerateColumns = true;
             dgvAttRoster.AutoGenerateColumns = true;
         }
 
-        // ===================== VALIDATION HELPERS =====================
 
         private bool ValidatePilotFields()
         {
@@ -73,7 +90,6 @@ namespace AirlinePhase2
             return true;
         }
 
-        // ===================== PILOT FUNCTIONS =====================
 
         private void btnPilotSearch_Click(object sender, EventArgs e)
         {
@@ -208,40 +224,6 @@ namespace AirlinePhase2
             }
         }
 
-        private void btnCancelPilotShift_Click(object sender, EventArgs e)
-        {
-            if (dgvPilotRoster.CurrentRow == null)
-            {
-                MessageBox.Show("Please select a flight row from the roster to cancel.",
-                    "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            try
-            {
-                int flightId = Convert.ToInt32(dgvPilotRoster.CurrentRow.Cells[1].Value);
-
-                using (SqlConnection conn = DatabaseHelper.GetConnection())
-                {
-                    SqlCommand cmd = new SqlCommand("CancelCrewShift", conn);
-                    cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.AddWithValue("@FlightID", flightId);
-                    cmd.Parameters.AddWithValue("@CrewID", txtPilotId.Text.Trim());
-                    cmd.Parameters.AddWithValue("@Type", "Pilot");
-                    conn.Open();
-                    cmd.ExecuteNonQuery();
-                }
-
-                MessageBox.Show("Pilot shift canceled. Flight status updated to Delayed.", "Success",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-                btnPilotSearch_Click(null, null);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error canceling pilot shift: " + ex.Message,
-                    "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
 
         private void LoadPilotHistory(int pilotId)
         {
@@ -271,7 +253,6 @@ namespace AirlinePhase2
             }
         }
 
-        // ===================== ATTENDANT FUNCTIONS =====================
 
         private void button9_Click(object sender, EventArgs e)
         {
@@ -306,7 +287,6 @@ namespace AirlinePhase2
 
                         reader.Close();
 
-                        // Load attendant roster/history
                         LoadAttendantHistory(attId);
 
                         MessageBox.Show(
@@ -430,41 +410,6 @@ namespace AirlinePhase2
             }
         }
 
-        private void button6_Click_1(object sender, EventArgs e)
-        {
-            if (dgvAttRoster.CurrentRow == null)
-            {
-                MessageBox.Show("Please select a flight row from the roster to cancel.",
-                    "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            try
-            {
-                int flightId = Convert.ToInt32(dgvAttRoster.CurrentRow.Cells[1].Value);
-
-                using (SqlConnection conn = DatabaseHelper.GetConnection())
-                {
-                    SqlCommand cmd = new SqlCommand("CancelCrewShift", conn);
-                    cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.AddWithValue("@FlightID", flightId);
-                    cmd.Parameters.AddWithValue("@CrewID", txtAttId.Text.Trim());
-                    cmd.Parameters.AddWithValue("@Type", "Attendant");
-                    conn.Open();
-                    cmd.ExecuteNonQuery();
-                }
-
-                MessageBox.Show("Attendant shift canceled. Flight status updated to Delayed.", "Success",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-                button9_Click(null, null);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error canceling attendant shift: " + ex.Message,
-                    "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-
         private void LoadAttendantHistory(int attendantId)
         {
             try
@@ -493,7 +438,6 @@ namespace AirlinePhase2
             }
         }
 
-        // ===================== UNUSED / EMPTY EVENTS =====================
 
         private void splitContainer1_SplitterMoved(object sender, SplitterEventArgs e) { }
         private void button1_Click(object sender, EventArgs e) { }

@@ -33,7 +33,6 @@
             label3 = new Label();
             label2 = new Label();
             label1 = new Label();
-            btnCancelPilotShift = new Button();
             btnPilotDelete = new Button();
             btnPilotUpdate = new Button();
             btnPilotSearch = new Button();
@@ -44,7 +43,6 @@
             groupBox2 = new GroupBox();
             dgvAttRoster = new DataGridView();
             label4 = new Label();
-            button6 = new Button();
             label5 = new Label();
             button7 = new Button();
             label6 = new Label();
@@ -67,7 +65,6 @@
             groupBox1.Controls.Add(label3);
             groupBox1.Controls.Add(label2);
             groupBox1.Controls.Add(label1);
-            groupBox1.Controls.Add(btnCancelPilotShift);
             groupBox1.Controls.Add(btnPilotDelete);
             groupBox1.Controls.Add(btnPilotUpdate);
             groupBox1.Controls.Add(btnPilotSearch);
@@ -84,13 +81,13 @@
             // 
             // dgvPilotRoster
             // 
+            dgvPilotRoster.AllowUserToAddRows = false;
             dgvPilotRoster.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvPilotRoster.Location = new Point(6, 232);
             dgvPilotRoster.Name = "dgvPilotRoster";
             dgvPilotRoster.RowHeadersWidth = 51;
             dgvPilotRoster.Size = new Size(501, 188);
             dgvPilotRoster.TabIndex = 2;
-            dgvPilotRoster.AllowUserToAddRows = false;
             // 
             // label3
             // 
@@ -121,16 +118,6 @@
             label1.TabIndex = 34;
             label1.Text = "Pilot ID";
             label1.Click += label1_Click;
-            // 
-            // btnCancelPilotShift
-            // 
-            btnCancelPilotShift.Location = new Point(188, 197);
-            btnCancelPilotShift.Name = "btnCancelPilotShift";
-            btnCancelPilotShift.Size = new Size(94, 29);
-            btnCancelPilotShift.TabIndex = 33;
-            btnCancelPilotShift.Text = "cancel/shift";
-            btnCancelPilotShift.UseVisualStyleBackColor = true;
-            btnCancelPilotShift.Click += btnCancelPilotShift_Click;
             // 
             // btnPilotDelete
             // 
@@ -198,7 +185,6 @@
             // 
             groupBox2.Controls.Add(dgvAttRoster);
             groupBox2.Controls.Add(label4);
-            groupBox2.Controls.Add(button6);
             groupBox2.Controls.Add(label5);
             groupBox2.Controls.Add(button7);
             groupBox2.Controls.Add(label6);
@@ -217,13 +203,13 @@
             // 
             // dgvAttRoster
             // 
+            dgvAttRoster.AllowUserToAddRows = false;
             dgvAttRoster.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvAttRoster.Location = new Point(0, 232);
             dgvAttRoster.Name = "dgvAttRoster";
             dgvAttRoster.RowHeadersWidth = 51;
             dgvAttRoster.Size = new Size(501, 188);
             dgvAttRoster.TabIndex = 40;
-            dgvAttRoster.AllowUserToAddRows = false;
             // 
             // label4
             // 
@@ -234,16 +220,6 @@
             label4.TabIndex = 39;
             label4.Text = "Email";
             label4.Click += label4_Click;
-            // 
-            // button6
-            // 
-            button6.Location = new Point(188, 197);
-            button6.Name = "button6";
-            button6.Size = new Size(94, 29);
-            button6.TabIndex = 33;
-            button6.Text = "cancel/shift";
-            button6.UseVisualStyleBackColor = true;
-            button6.Click += button6_Click_1;
             // 
             // label5
             // 
@@ -373,7 +349,6 @@
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Button btnCancelPilotShift;
         private System.Windows.Forms.Button btnPilotDelete;
         private System.Windows.Forms.Button btnPilotUpdate;
         private System.Windows.Forms.Button btnPilotSearch;
@@ -382,7 +357,6 @@
         private System.Windows.Forms.TextBox txtPilotName;
         private System.Windows.Forms.TextBox txtPilotId;
         private System.Windows.Forms.GroupBox groupBox2;
-        private System.Windows.Forms.Button button6;
         private System.Windows.Forms.Button button7;
         private System.Windows.Forms.Button button8;
         private System.Windows.Forms.Button button9;

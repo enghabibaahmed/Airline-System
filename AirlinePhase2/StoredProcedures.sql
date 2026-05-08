@@ -1,4 +1,3 @@
---Passanger Table Search
 CREATE OR ALTER PROCEDURE SearchPassenger
     @Input VARCHAR(50)
 AS
@@ -12,7 +11,9 @@ GO
 
 
 
---Update Passenger's information
+
+
+
 CREATE OR ALTER PROCEDURE UpdatePassenger
     @NID VARCHAR(20),
     @Passport VARCHAR(50),
@@ -37,7 +38,8 @@ GO
 
 
 
--- Cancel Passenger's ticket
+
+
 CREATE OR ALTER PROCEDURE CancelTicket
     @TID INT
 AS
@@ -49,7 +51,9 @@ GO
 
 
 
--- Get Passenger's Flight History
+
+
+
 CREATE OR ALTER PROCEDURE GetPassengerFlightHistory
     @NationalID VARCHAR(20)
 AS
@@ -98,23 +102,29 @@ END;
 GO
 
 
--- This handles the specific Requirement: "Automatically change status to 'Delayed' if crew is canceled."
+
+
+
+
 CREATE OR ALTER PROCEDURE CancelCrewShift 
     @FlightID INT, 
     @CrewID INT, 
     @Type VARCHAR(10) 
 AS
 BEGIN
-    -- 1. Remove the mapping
     IF @Type = 'Pilot'
         DELETE FROM Flight_Pilot_Map WHERE Flight_Id = @FlightID AND Pilot_Id = @CrewID;
     ELSE
         DELETE FROM Flight_Attendant_Map WHERE Flight_Id = @FlightID AND Flight_Att_Id = @CrewID;
 
-    -- 2. Requirement: Update Flight status to Delayed
     UPDATE Flights SET Status = 'Delayed' WHERE Flight_Id = @FlightID;
 END;
 GO
+
+
+
+
+
 CREATE PROCEDURE GetAttendantRosterHistory
     @AttendantID INT
 AS
@@ -125,7 +135,11 @@ BEGIN
     WHERE r.Flight_Att_Id = @AttendantID
 END
 GO
--- Crew Management Procedures
+
+
+
+
+
 
 CREATE OR ALTER PROCEDURE SearchPilot
     @PilotID INT
@@ -137,6 +151,10 @@ BEGIN
 END;
 GO
 
+
+
+
+
 CREATE OR ALTER PROCEDURE SearchFlightAttendant
     @AttendantID INT
 AS
@@ -146,6 +164,9 @@ BEGIN
     WHERE Flight_Att_Id = @AttendantID;
 END;
 GO
+
+
+
 
 CREATE OR ALTER PROCEDURE GetPilotRosterHistory
     @PilotID INT
@@ -166,6 +187,10 @@ BEGIN
 END;
 GO
 
+
+
+
+
 CREATE OR ALTER PROCEDURE GetAttendantRosterHistory
     @AttendantID INT
 AS
@@ -184,6 +209,10 @@ BEGIN
     ORDER BY F.Departure_Time DESC;
 END;
 GO
+
+
+
+
 
 CREATE OR ALTER PROCEDURE CancelCrewShift
     @FlightID INT,
