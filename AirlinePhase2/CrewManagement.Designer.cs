@@ -291,7 +291,7 @@
             button9.TabIndex = 30;
             button9.Text = "search";
             button9.UseVisualStyleBackColor = true;
-            button9.Click += button9_Click_1;
+            button9.Click += this.button9_Click;
             // 
             // button10
             // 

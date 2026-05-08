@@ -339,47 +339,47 @@ namespace AirlinePhase2
             }
         }
 
-        private void button9_Click(object sender, EventArgs e)
-        {
-            if (!int.TryParse(txtAttId.Text, out int attId))
-            {
-                MessageBox.Show("Please enter a valid numeric Attendant ID before searching.",
-                    "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
+        //private void button9_Click(object sender, EventArgs e)
+        //{
+        //    if (!int.TryParse(txtAttId.Text, out int attId))
+        //    {
+        //        MessageBox.Show("Please enter a valid numeric Attendant ID before searching.",
+        //            "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        //        return;
+        //    }
 
-            try
-            {
-                using (SqlConnection conn = DatabaseHelper.GetConnection())
-                {
-                    SqlCommand cmd = new SqlCommand("SearchFlightAttendant", conn);
-                    cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.AddWithValue("@AttendantID", attId);
-                    conn.Open();
+        //    try
+        //    {
+        //        using (SqlConnection conn = DatabaseHelper.GetConnection())
+        //        {
+        //            SqlCommand cmd = new SqlCommand("SearchFlightAttendant", conn);
+        //            cmd.CommandType = CommandType.StoredProcedure;
+        //            cmd.Parameters.AddWithValue("@AttendantID", attId);
+        //            conn.Open();
 
-                    using (SqlDataReader rdr = cmd.ExecuteReader())
-                    {
-                        if (rdr.Read())
-                        {
-                            txtAttName.Text = rdr["Name"].ToString();
-                            txtAttEmail.Text = rdr["Email"].ToString();
-                            rdr.Close();
-                            LoadAttendantHistory(attId);
-                        }
-                        else
-                        {
-                            MessageBox.Show("Attendant not found.", "Not Found",
-                                MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        }
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error searching attendant: " + ex.Message,
-                    "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
+        //            using (SqlDataReader rdr = cmd.ExecuteReader())
+        //            {
+        //                if (rdr.Read())
+        //                {
+        //                    txtAttName.Text = rdr["Name"].ToString();
+        //                    txtAttEmail.Text = rdr["Email"].ToString();
+        //                    rdr.Close();
+        //                    LoadAttendantHistory(attId);
+        //                }
+        //                else
+        //                {
+        //                    MessageBox.Show("Attendant not found.", "Not Found",
+        //                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+        //                }
+        //            }
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        MessageBox.Show("Error searching attendant: " + ex.Message,
+        //            "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        //    }
+        //}
 
         private void button10_Click(object sender, EventArgs e)
         {
@@ -547,7 +547,6 @@ namespace AirlinePhase2
         private void label5_Click(object sender, EventArgs e) { }
         private void label6_Click(object sender, EventArgs e) { }
         private void textBox3_TextChanged(object sender, EventArgs e) { }
-        private void button9_Click_1(object sender, EventArgs e) { }
         private void button6_Click(object sender, EventArgs e) { }
     }
 }

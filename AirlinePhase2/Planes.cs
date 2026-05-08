@@ -13,9 +13,6 @@ namespace AirlinePhase2
     {
         private MainMenu mainMenu;
 
-        // Connection string 
-        private readonly string connectionString = @"Data Source=ALZAHDY2023\MSSQL;Initial Catalog=AirlineDB;Integrated Security=True";
-
         public Planes()
         {
             InitializeComponent();

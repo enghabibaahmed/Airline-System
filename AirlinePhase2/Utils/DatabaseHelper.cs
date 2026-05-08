@@ -6,7 +6,7 @@ namespace AirlinePhase2.Utils
     {
         public static SqlConnection GetConnection()
         {
-            return new SqlConnection(@"Data Source=ALZAHDY2023\MSSQL;Initial Catalog=AirlineDB;Integrated Security=True");
+            return new SqlConnection(@"Data Source=YOUSSEF\SQLEXPRESS;Initial Catalog=AirlineDB;Integrated Security=True");
         }
     }
 }
