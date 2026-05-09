@@ -124,23 +124,6 @@ GO
 
 
 
-
-CREATE PROCEDURE GetAttendantRosterHistory
-    @AttendantID INT
-AS
-BEGIN
-    SELECT f.Flight_Id, f.Origin, f.Destination, f.Departure_Date, f.Status
-    FROM Flights f
-    INNER JOIN Flight_Att_Roster r ON f.Flight_Id = r.Flight_Id
-    WHERE r.Flight_Att_Id = @AttendantID
-END
-GO
-
-
-
-
-
-
 CREATE OR ALTER PROCEDURE SearchPilot
     @PilotID INT
 AS
@@ -210,32 +193,3 @@ BEGIN
 END;
 GO
 
-
-
-
-
-CREATE OR ALTER PROCEDURE CancelCrewShift
-    @FlightID INT,
-    @CrewID INT,
-    @Type VARCHAR(20)
-AS
-BEGIN
-    IF @Type = 'Pilot'
-    BEGIN
-        DELETE FROM Flight_Pilot_Map
-        WHERE Flight_Id = @FlightID
-          AND Pilot_Id = @CrewID;
-    END
-
-    ELSE IF @Type = 'Attendant'
-    BEGIN
-        DELETE FROM Flight_Attendant_Map
-        WHERE Flight_Id = @FlightID
-          AND Flight_Att_Id = @CrewID;
-    END
-
-    UPDATE Flights
-    SET Status = 'Delayed'
-    WHERE Flight_Id = @FlightID;
-END;
-GO

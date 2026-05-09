@@ -31,7 +31,7 @@ CREATE TABLE Passengers (
     National_Id VARCHAR(20) PRIMARY KEY,
     Passport_No VARCHAR(50) NOT NULL UNIQUE,
     Nationality VARCHAR(50)NOT NULL,
-    Gender VARCHAR(10),
+    Gender VARCHAR(10) CHECK (Gender IN ('Male' , 'Female')),
     Name VARCHAR(100) NOT NULL ,
     Email VARCHAR(100) UNIQUE,
     Phone_No VARCHAR(20) UNIQUE
@@ -74,7 +74,6 @@ CREATE TABLE Tickets (
     Ticket_ID INT PRIMARY KEY,
     Price DECIMAL(10,2) NOT NULL CHECK (Price > 0),
     Baggage_Limit INT NOT NULL,
-    Status VARCHAR(50) NOT NULL CHECK (Status IN ('Confirmed', 'Pending', 'Cancelled')),
     Payment_Date DATETIME,
     Payment_Method VARCHAR(50) NOT NULL,
     Flight_Id INT NOT NULL FOREIGN KEY REFERENCES Flights(Flight_Id) ON DELETE CASCADE,
@@ -212,13 +211,13 @@ INSERT INTO Flight_Attendant_Map (Flight_Att_Id, Flight_Id) VALUES
 (6, 1006), (7, 1007), (8, 1008), (9, 1009), (10, 1010);
 
 INSERT INTO Tickets (Ticket_ID, Price, Baggage_Limit, Status, Payment_Date, Payment_Method, Flight_Id, Seat_Id, National_Id, User_ID) VALUES
-(5001, 450.00, 30, 'Confirmed', '2026-05-10', 'Credit Card', 1001, 1, '2301028', 1),
-(5002, 850.00, 40, 'Confirmed', '2026-05-11', 'Cash', 1002, 125, '2300282', 2),
-(5003, 300.00, 20, 'Pending', NULL, 'Visa', 1003, 121, '2300578', 1),
-(5004, 950.00, 40, 'Confirmed', '2026-05-12', 'MasterCard', 1004, 521, '2300086', 4),
-(5005, 1200.00, 50, 'Confirmed', '2026-05-13', 'PayPal', 1005, 725, '2300507', 5),
-(5006, 200.00, 20, 'Confirmed', '2026-05-14', 'Cash', 1006, 1005, '2300426', 6),
-(5007, 750.00, 30, 'Pending', NULL, 'Credit Card', 1007, 1105, '2990101', 7),
-(5008, 1500.00, 60, 'Confirmed', '2026-05-15', 'Visa', 1008, 1345, '2990202', 8),
-(5009, 250.00, 20, 'Confirmed', '2026-05-16', 'Cash', 1009, 1665, '2990303', 9),
-(5010, 800.00, 30, 'Confirmed', '2026-05-17', 'MasterCard', 1010, 1745, '2990404', 10);
+(5001, 450.00, 30, '2026-05-10', 'Credit Card', 1001, 1, '2301028', 1),
+(5002, 850.00, 40, '2026-05-11', 'Cash', 1002, 125, '2300282', 2),
+(5003, 300.00, 20, '2026-05-11', 'Credit Card', 1003, 121, '2300578', 1),
+(5004, 950.00, 40, '2026-05-12', 'Cash', 1004, 521, '2300086', 4),
+(5005, 1200.00, 50, '2026-05-13', 'Cash', 1005, 725, '2300507', 5),
+(5006, 200.00, 20, '2026-05-14', 'Cash', 1006, 1005, '2300426', 6),
+(5007, 750.00, 30, '2026-05-11', 'Credit Card', 1007, 1105, '2990101', 7),
+(5008, 1500.00, 60, '2026-05-15', 'Credit Card', 1008, 1345, '2990202', 8),
+(5009, 250.00, 20, '2026-05-16', 'Credit Card', 1009, 1665, '2990303', 9),
+(5010, 800.00, 30, '2026-05-17', 'Credit Card', 1010, 1745, '2990404', 10);
