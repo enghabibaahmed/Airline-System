@@ -1,5 +1,6 @@
 USE master;
 GO
+
 IF EXISTS (SELECT name FROM sys.databases WHERE name = N'AirlineDB')
 BEGIN
     ALTER DATABASE AirlineDB SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
@@ -9,6 +10,7 @@ GO
 
 CREATE DATABASE AirlineDB;
 GO
+
 USE AirlineDB;
 GO
 
@@ -75,12 +77,11 @@ CREATE TABLE Tickets (
     Status VARCHAR(50) NOT NULL CHECK (Status IN ('Confirmed', 'Pending', 'Cancelled')),
     Payment_Date DATETIME,
     Payment_Method VARCHAR(50) NOT NULL,
-
     Flight_Id INT NOT NULL FOREIGN KEY REFERENCES Flights(Flight_Id) ON DELETE CASCADE,
     Seat_Id INT NOT NULL FOREIGN KEY REFERENCES Seats(Seat_Id),
     National_Id VARCHAR(20) NOT NULL FOREIGN KEY REFERENCES Passengers(National_Id) ON DELETE CASCADE,
     User_ID INT NOT NULL FOREIGN KEY REFERENCES Users(User_ID) ON DELETE CASCADE,
-     CONSTRAINT UQ_Seat_Flight UNIQUE (Flight_Id, Seat_Id)
+    CONSTRAINT UQ_Seat_Flight UNIQUE (Flight_Id, Seat_Id)
 );
 
 CREATE TABLE Flight_Pilot_Map (
@@ -94,8 +95,6 @@ CREATE TABLE Flight_Attendant_Map (
     Flight_Id INT FOREIGN KEY REFERENCES Flights(Flight_Id) ON DELETE CASCADE,
     PRIMARY KEY (Flight_Att_Id, Flight_Id)
 );
-
-
 
 INSERT INTO Users (User_ID, Name, Email, Phone_No) VALUES
 (1, 'Admin One', 'admin1@airline.com', '01000000001'),
@@ -169,7 +168,6 @@ INSERT INTO Flights (Flight_Id, Departure_Time, Arrival_Time, Origin, Destinatio
 (1009, '2026-06-09 16:00:00', '2026-06-09 18:00:00', 'Sharm El-Sheikh', 'Amman', 'Scheduled', 200.00, 109),
 (1010, '2026-06-10 11:00:00', '2026-06-10 16:00:00', 'Cairo', 'Berlin', 'Completed', 750.00, 110);
 
-
 DECLARE @PlaneId INT;
 DECLARE @Capacity INT;
 DECLARE @SeatId INT = 1;
@@ -192,10 +190,10 @@ BEGIN
         ELSE 
             SET @Class = 'Economy';
         
-        INSERT INTO Seats (Seat_Id, Seat_Number, Class, Plane_id) VALUES
-        (@SeatId,     CAST(@CurrentRow AS VARCHAR) + 'A', @Class, @PlaneId),
-        (@SeatId + 1, CAST(@CurrentRow AS VARCHAR) + 'B', @Class, @PlaneId),
-        (@SeatId + 2, CAST(@CurrentRow AS VARCHAR) + 'C', @Class, @PlaneId),
+        INSERT INTO Seats (Seat_Id, Seat_Number, Class, Plane_id) VALUES        
+        (@SeatId,     CAST(@CurrentRow AS VARCHAR) + 'A', @Class, @PlaneId),        
+        (@SeatId + 1, CAST(@CurrentRow AS VARCHAR) + 'B', @Class, @PlaneId),        
+        (@SeatId + 2, CAST(@CurrentRow AS VARCHAR) + 'C', @Class, @PlaneId),        
         (@SeatId + 3, CAST(@CurrentRow AS VARCHAR) + 'D', @Class, @PlaneId);
 
         SET @SeatId = @SeatId + 4;
@@ -205,17 +203,13 @@ BEGIN
     SELECT @PlaneId = MIN(Plane_id) FROM Planes WHERE Plane_id > @PlaneId;
 END
 
-
-
 INSERT INTO Flight_Pilot_Map (Pilot_Id, Flight_Id) VALUES
-(1, 1, 1001), (2,2, 1002), (3,3, 1003), (4,4, 1004), (5,5, 1005),
-(6,6, 1006), (7,7, 1007), (8,8, 1008), (9,9, 1009), (10,10, 1010);
+(1, 1001), (2, 1002), (3, 1003), (4, 1004), (5, 1005),
+(6, 1006), (7, 1007), (8, 1008), (9, 1009), (10, 1010);
 
 INSERT INTO Flight_Attendant_Map (Flight_Att_Id, Flight_Id) VALUES
-(1,1, 1001), (2,2, 1002), (3,3, 1003), (4,4, 1004), (5,5, 1005),
-(6,6, 1006), (7,7, 1007), (8,8, 1008), (9,9, 1009), (10,10, 1010);
-
-
+(1, 1001), (2, 1002), (3, 1003), (4, 1004), (5, 1005),
+(6, 1006), (7, 1007), (8, 1008), (9, 1009), (10, 1010);
 
 INSERT INTO Tickets (Ticket_ID, Price, Baggage_Limit, Status, Payment_Date, Payment_Method, Flight_Id, Seat_Id, National_Id, User_ID) VALUES
 (5001, 450.00, 30, 'Confirmed', '2026-05-10', 'Credit Card', 1001, 1, '2301028', 1),
