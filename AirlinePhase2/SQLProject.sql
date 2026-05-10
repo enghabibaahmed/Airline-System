@@ -210,7 +210,7 @@ INSERT INTO Flight_Attendant_Map (Flight_Att_Id, Flight_Id) VALUES
 (1, 1001), (2, 1002), (3, 1003), (4, 1004), (5, 1005),
 (6, 1006), (7, 1007), (8, 1008), (9, 1009), (10, 1010);
 
-INSERT INTO Tickets (Ticket_ID, Price, Baggage_Limit, Status, Payment_Date, Payment_Method, Flight_Id, Seat_Id, National_Id, User_ID) VALUES
+INSERT INTO Tickets (Ticket_ID, Price, Baggage_Limit, Payment_Date, Payment_Method, Flight_Id, Seat_Id, National_Id, User_ID) VALUES
 (5001, 450.00, 30, '2026-05-10', 'Credit Card', 1001, 1, '2301028', 1),
 (5002, 850.00, 40, '2026-05-11', 'Cash', 1002, 125, '2300282', 2),
 (5003, 300.00, 20, '2026-05-11', 'Credit Card', 1003, 121, '2300578', 1),

@@ -18,6 +18,8 @@ namespace AirlinePhase2
         {
             mainMenu = menu;
         }
+
+
         private void btnAddPassenger_Click(object sender, EventArgs e)
         {
             try
@@ -25,10 +27,8 @@ namespace AirlinePhase2
                 SqlConnection con = DatabaseHelper.GetConnection();
                 con.Open();
 
-                string insertQuery = @"INSERT INTO Passengers (National_Id, Passport_No, Nationality, Gender, Name, Email, Phone_No) 
-                           VALUES (@NID, @Passport, @Nat, @Gen, @Name, @Email, @Phone)";
-
-                SqlCommand cmd = new SqlCommand(insertQuery, con);
+                SqlCommand cmd = new SqlCommand("InsertPassenger", con);
+                cmd.CommandType = CommandType.StoredProcedure;
 
                 cmd.Parameters.Add(new SqlParameter("@NID", txtNationalId.Text));
                 cmd.Parameters.Add(new SqlParameter("@Passport", txtPassport.Text));
@@ -63,13 +63,9 @@ namespace AirlinePhase2
                 SqlConnection con = DatabaseHelper.GetConnection();
                 con.Open();
 
-                string deleteTicketsQuery = "DELETE FROM Tickets WHERE National_Id = @NID";
-                SqlCommand cmdTickets = new SqlCommand(deleteTicketsQuery, con);
-                cmdTickets.Parameters.Add(new SqlParameter("@NID", txtNationalId.Text));
-                cmdTickets.ExecuteNonQuery();
 
-                string deleteQuery = "DELETE FROM Passengers WHERE National_Id = @NID";
-                SqlCommand cmd = new SqlCommand(deleteQuery, con);
+                SqlCommand cmd = new SqlCommand("DeletePassenger", con);
+                cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.Add(new SqlParameter("@NID", txtNationalId.Text));
 
                 int rowsAffected = cmd.ExecuteNonQuery();
@@ -143,6 +139,7 @@ namespace AirlinePhase2
                     return;
                 }
                 reader.Close();
+
 
                 SqlCommand cmdHistory = new SqlCommand("GetPassengerFlightHistory", con);
                 cmdHistory.CommandType = CommandType.StoredProcedure;

@@ -16,6 +16,7 @@ namespace AirlinePhase2
         private decimal economyPrice = 0;
         private decimal businessPrice = 0;
         private int selectedSeatId = -1;
+        private int currentUserId = 0;
 
         private List<CartItem> cartItems = new List<CartItem>();
         private List<int> preBookedSeatIds = new List<int>();
@@ -27,21 +28,21 @@ namespace AirlinePhase2
 
         public class CartItem
         {
-            public int SeatId { get; set; }
-            public string SeatNumber { get; set; }
-            public string SeatClass { get; set; }
-            public string PassengerName { get; set; }
-            public string PassportNumber { get; set; }
-            public string NationalId { get; set; }
-            public decimal Price { get; set; }
+            public int SeatId;
+            public string SeatNumber;
+            public string SeatClass;
+            public string PassengerName;
+            public string PassportNumber;
+            public string NationalId;
+            public decimal Price;
         }
 
         public class SeatTag
         {
-            public int SeatId { get; set; }
-            public string SeatNumber { get; set; }
-            public string SeatClass { get; set; }
-            public Color OriginalColor { get; set; }
+            public int SeatId;
+            public string SeatNumber;
+            public string SeatClass;
+            public Color OriginalColor;
         }
 
         public TicketBooking()
@@ -104,6 +105,7 @@ namespace AirlinePhase2
                 txtUserPhone.Visible = true;
                 btnConfirmUser.Text = "Register";
                 btnConfirmUser.Location = new Point(305, 18);
+                lblUserName.Location = new Point(17, 56);
             }
         }
 
@@ -194,8 +196,8 @@ namespace AirlinePhase2
 
         private void btnConfirmUser_Click(object sender, EventArgs e)
         {
-            int UserId = 0;
             String UserEmail = "", UserName = "", UserPhone = "";
+            currentUserId = 0;
 
             if (rdoExistingUser.Checked)
             {
@@ -207,25 +209,24 @@ namespace AirlinePhase2
                         return;
                     }
 
-                    UserId = int.Parse(txtUserId.Text);
+                    currentUserId = int.Parse(txtUserId.Text);
 
                     using (SqlConnection conn = DatabaseHelper.GetConnection())
                     {
                         conn.Open();
                         var cmd = new SqlCommand("SELECT User_ID, Name, Email, Phone_No FROM Users WHERE User_ID = @mid", conn);
-                        cmd.Parameters.AddWithValue("@mid", UserId);
+                        cmd.Parameters.AddWithValue("@mid", currentUserId);
 
                         bool userFound = false;
-                        using (var reader = cmd.ExecuteReader())
+                        var reader = cmd.ExecuteReader();
+                        while (reader.Read())
                         {
-                            while (reader.Read())
-                            {
-                                userFound = true;
-                                UserEmail = reader["Email"].ToString();
-                                UserName = reader["Name"].ToString();
-                                UserPhone = reader["Phone_No"].ToString();
-                            }
+                            userFound = true;
+                            UserEmail = reader["Email"].ToString();
+                            UserName = reader["Name"].ToString();
+                            UserPhone = reader["Phone_No"].ToString();
                         }
+                        reader.Close();
 
                         if (!userFound)
                         {
@@ -248,33 +249,41 @@ namespace AirlinePhase2
             }
             else if (rdoNewUser.Checked)
             {
-                try
+                if (string.IsNullOrWhiteSpace(txtUserName.Text) ||
+                    string.IsNullOrWhiteSpace(txtUserEmail.Text) ||
+                    string.IsNullOrWhiteSpace(txtUserPhone.Text))
                 {
-                    if (string.IsNullOrWhiteSpace(txtUserName.Text) ||
-                        string.IsNullOrWhiteSpace(txtUserEmail.Text) ||
-                        string.IsNullOrWhiteSpace(txtUserPhone.Text))
-                    {
-                        MessageBox.Show("Please fill in all fields to register a new user.", "Missing Information", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        return;
-                    }
-
-                    UserName = txtUserName.Text.Trim();
-                    UserEmail = txtUserEmail.Text.Trim();
-                    UserPhone = txtUserPhone.Text.Trim();
-
-                    isPendingNewUser = true;
-                    pendingUserName = UserName;
-                    pendingUserEmail = UserEmail;
-                    pendingUserPhone = UserPhone;
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Error: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Please fill in all fields to register a new user.", "Missing Information", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
+
+                UserName = txtUserName.Text.Trim();
+                UserEmail = txtUserEmail.Text.Trim();
+                UserPhone = txtUserPhone.Text.Trim();
+
+                using (SqlConnection conn = DatabaseHelper.GetConnection())
+                {
+                    try
+                    {
+                        conn.Open();
+                        var cmdGetUserId = new SqlCommand("SELECT ISNULL(MAX(User_ID), 0) FROM Users", conn);
+                        object resultUser = cmdGetUserId.ExecuteScalar();
+                        currentUserId = Convert.ToInt32(resultUser) + 1;
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Error: " + ex.Message);
+                        return;
+                    }
+                }
+
+                isPendingNewUser = true;
+                pendingUserName = UserName;
+                pendingUserEmail = UserEmail;
+                pendingUserPhone = UserPhone;
             }
 
-            lblUserIdOut.Text = isPendingNewUser ? "Auto" : UserId.ToString();
+            lblUserIdOut.Text = currentUserId.ToString();
             lblUserNameOut.Text = UserName.ToString();
             lblUserEmailOut.Text = UserEmail.ToString();
             lblUserPhoneOut.Text = UserPhone.ToString();
@@ -324,29 +333,28 @@ namespace AirlinePhase2
 
                     var cmd = new SqlCommand(flightQuery, conn);
 
-                    using (var reader = cmd.ExecuteReader())
-                    {
-                        dgvScheduledFlights.Rows.Clear();
+                    var reader = cmd.ExecuteReader();
+                    dgvScheduledFlights.Rows.Clear();
 
-                        while (reader.Read())
-                        {
-                            dgvScheduledFlights.Rows.Add(
-                                reader["Flight_Id"],
-                                reader["Origin"],
-                                reader["Destination"],
-                                reader["Departure_Time"],
-                                reader["Arrival_Time"],
-                                reader["AvailableSeats"], 
-                                reader["Base_Price"],
-                                Convert.ToDecimal(reader["Base_Price"]) * 2m
-                            );
-                        }
+                    while (reader.Read())
+                    {
+                        dgvScheduledFlights.Rows.Add(
+                            reader["Flight_Id"],
+                            reader["Origin"],
+                            reader["Destination"],
+                            reader["Departure_Time"],
+                            reader["Arrival_Time"],
+                            reader["AvailableSeats"],
+                            reader["Base_Price"],
+                            Convert.ToDecimal(reader["Base_Price"]) * 2m
+                        );
                     }
+                    reader.Close();
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error loading flights: " + ex.Message);
+                MessageBox.Show("Error in loading flights: " + ex.Message);
             }
 
             btnConfirmUser.Visible = false;
@@ -384,16 +392,16 @@ namespace AirlinePhase2
                     preBookedSeatIds.Clear();
                     var cmdTickets = new SqlCommand("SELECT Seat_Id FROM Tickets WHERE Flight_Id = @flightId", conn);
                     cmdTickets.Parameters.AddWithValue("@flightId", selectedFlightId);
-                    using (var reader = cmdTickets.ExecuteReader())
+
+                    var reader = cmdTickets.ExecuteReader();
+                    while (reader.Read())
                     {
-                        while (reader.Read())
+                        if (reader["Seat_Id"] != DBNull.Value)
                         {
-                            if (reader["Seat_Id"] != DBNull.Value)
-                            {
-                                preBookedSeatIds.Add(Convert.ToInt32(reader["Seat_Id"]));
-                            }
+                            preBookedSeatIds.Add(Convert.ToInt32(reader["Seat_Id"]));
                         }
                     }
+                    reader.Close();
                 }
             }
             catch (Exception ex)
@@ -431,9 +439,6 @@ namespace AirlinePhase2
             grpBookingCart.Visible = true;
 
             LoadSeatsForPlane();
-
-            InstructionLabel.Location = new Point(12, 320);
-            InstructionLabel.Text = "Enter passenger passport number and select a seat to add to cart.";
         }
 
         private void LoadSeatsForPlane()
@@ -448,43 +453,43 @@ namespace AirlinePhase2
                     var cmd = new SqlCommand(@"SELECT Seat_Id, Seat_Number, Class FROM Seats WHERE Plane_id = @planeId ORDER BY Seat_Number", conn);
                     cmd.Parameters.AddWithValue("@planeId", selectedPlaneId);
 
-                    using (var reader = cmd.ExecuteReader())
+                    int posX = 5, posY = 5;
+
+                    var reader = cmd.ExecuteReader();
+                    while (reader.Read())
                     {
-                        int posX = 5, posY = 5;
-                        while (reader.Read())
+                        int seatId = Convert.ToInt32(reader["Seat_Id"]);
+                        string seatNumber = reader["Seat_Number"].ToString();
+                        string seatClass = reader["Class"].ToString();
+
+                        Color origColor;
+                        if (seatClass.Contains("Business"))
+                            origColor = Color.Plum;
+                        else
+                            origColor = Color.LightBlue;
+
+                        Button seatBtn = new Button
                         {
-                            int seatId = Convert.ToInt32(reader["Seat_Id"]);
-                            string seatNumber = reader["Seat_Number"].ToString();
-                            string seatClass = reader["Class"].ToString();
+                            Text = seatNumber,
+                            Width = 40,
+                            Height = 40,
+                            Location = new Point(posX, posY),
+                            Font = new Font("Arial", 8),
+                            BackColor = origColor,
+                            Tag = new SeatTag { SeatId = seatId, SeatNumber = seatNumber, SeatClass = seatClass, OriginalColor = origColor }
+                        };
 
-                            Color origColor;
-                            if (seatClass.Contains("Business"))
-                                origColor = Color.Plum;
-                            else
-                                origColor = Color.LightBlue; 
+                        seatBtn.Click += SeatButton_Click;
+                        pnlSeatGrid.Controls.Add(seatBtn);
 
-                            Button seatBtn = new Button
-                            {
-                                Text = seatNumber,
-                                Width = 40,
-                                Height = 40,
-                                Location = new Point(posX, posY),
-                                Font = new Font("Arial", 8),
-                                BackColor = origColor,
-                                Tag = new SeatTag { SeatId = seatId, SeatNumber = seatNumber, SeatClass = seatClass, OriginalColor = origColor }
-                            };
-
-                            seatBtn.Click += SeatButton_Click;
-                            pnlSeatGrid.Controls.Add(seatBtn);
-
-                            posX += 50;
-                            if (posX > 200)
-                            {
-                                posX = 5;
-                                posY += 50;
-                            }
+                        posX += 50;
+                        if (posX > 200)
+                        {
+                            posX = 5;
+                            posY += 50;
                         }
                     }
+                    reader.Close();
                 }
                 UpdateSeatVisuals();
             }
@@ -515,7 +520,7 @@ namespace AirlinePhase2
         {
             if (string.IsNullOrWhiteSpace(txtPassportNumber.Text))
             {
-                MessageBox.Show("Please enter a passport number.", "Input Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Please enter a National ID.", "Input Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -525,9 +530,9 @@ namespace AirlinePhase2
                 return;
             }
 
-            string passportNumber = txtPassportNumber.Text.Trim();
+            string nationalId = txtPassportNumber.Text.Trim();
 
-            if (cartItems.Any(item => item.PassportNumber == passportNumber))
+            if (cartItems.Any(item => item.PassportNumber == nationalId))
             {
                 MessageBox.Show("This passenger is already in the cart.", "Duplicate Passenger", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -535,31 +540,32 @@ namespace AirlinePhase2
 
             try
             {
-                string passengerName = "", nationality = "", gender = "", phoneNumber = "", nationalId = "";
+                string passengerName = "", nationality = "", gender = "", phoneNumber = "", passportNumber = "";
 
                 using (SqlConnection conn = DatabaseHelper.GetConnection())
                 {
                     conn.Open();
 
                     var cmd = new SqlCommand(@"SELECT National_Id, Name, Passport_No, Gender, Phone_No, Nationality FROM Passengers WHERE National_Id = @national_id", conn);
-                    cmd.Parameters.AddWithValue("@national_id", passportNumber);
+                    cmd.Parameters.AddWithValue("@national_id", nationalId);
 
-                    using (var reader = cmd.ExecuteReader())
+                    var reader = cmd.ExecuteReader();
+                    if (reader.Read())
                     {
-                        if (reader.Read())
-                        {
-                            nationalId = reader["National_Id"].ToString();
-                            passengerName = reader["Name"].ToString();
-                            nationality = reader["Nationality"].ToString();
-                            gender = reader["Gender"].ToString();
-                            phoneNumber = reader["Phone_No"].ToString();
-                        }
-                        else
-                        {
-                            MessageBox.Show("Passenger not found in the system.", "Passenger Not Found", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                            return;
-                        }
+                        nationalId = reader["National_Id"].ToString();
+                        passengerName = reader["Name"].ToString();
+                        passportNumber = reader["Passport_No"].ToString();
+                        nationality = reader["Nationality"].ToString();
+                        gender = reader["Gender"].ToString();
+                        phoneNumber = reader["Phone_No"].ToString();
                     }
+                    else
+                    {
+                        reader.Close();
+                        MessageBox.Show("Passenger not found in the system.", "Passenger Not Found", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        return;
+                    }
+                    reader.Close();
 
                     var cmdCheck = new SqlCommand("SELECT COUNT(*) FROM Tickets WHERE National_Id = @natId AND Flight_Id = @flightId", conn);
                     cmdCheck.Parameters.AddWithValue("@natId", nationalId);
@@ -581,14 +587,13 @@ namespace AirlinePhase2
                     var cmd = new SqlCommand(@"SELECT Seat_Number, Class FROM Seats WHERE Seat_Id = @seatId", conn);
                     cmd.Parameters.AddWithValue("@seatId", selectedSeatId);
 
-                    using (var reader = cmd.ExecuteReader())
+                    var reader = cmd.ExecuteReader();
+                    if (reader.Read())
                     {
-                        if (reader.Read())
-                        {
-                            seatNumber = reader["Seat_Number"].ToString();
-                            seatClass = reader["Class"].ToString();
-                        }
+                        seatNumber = reader["Seat_Number"].ToString();
+                        seatClass = reader["Class"].ToString();
                     }
+                    reader.Close();
                 }
 
                 decimal price = seatClass.Contains("Business") ? businessPrice : economyPrice;
@@ -665,7 +670,7 @@ namespace AirlinePhase2
             if (rowIndex < cartItems.Count)
             {
                 var item = cartItems[rowIndex];
-                txtPassportNumber.Text = item.PassportNumber;
+                txtPassportNumber.Text = item.NationalId;
 
                 cartItems.RemoveAt(rowIndex);
                 dgvCart.Rows.RemoveAt(rowIndex);
@@ -754,7 +759,6 @@ namespace AirlinePhase2
             if (cartItems.Count == 0) return;
 
             string paymentMethod = rdoCash.Checked ? "Cash" : "Credit Card";
-            int currentUserId = 0;
 
             if (!isPendingNewUser)
             {
@@ -767,12 +771,8 @@ namespace AirlinePhase2
                 {
                     conn.Open();
 
-                    // 1. Create User if needed
                     if (isPendingNewUser)
                     {
-                        var cmdGetUserId = new SqlCommand("SELECT ISNULL(MAX(User_ID), 0) FROM Users", conn);
-                        object resultUser = cmdGetUserId.ExecuteScalar();
-                        currentUserId = Convert.ToInt32(resultUser) + 1;
 
                         var insertUserCmd = new SqlCommand("INSERT INTO Users (User_ID, Name, Email, Phone_No) VALUES (@id, @name, @email, @phone)", conn);
                         insertUserCmd.Parameters.AddWithValue("@id", currentUserId);
@@ -785,7 +785,6 @@ namespace AirlinePhase2
                         isPendingNewUser = false;
                     }
 
-                    // 2. Get Next Ticket ID
                     int nextTicketId = 5001;
                     var cmdGetId = new SqlCommand("SELECT ISNULL(MAX(Ticket_ID), 5000) FROM Tickets", conn);
                     object result = cmdGetId.ExecuteScalar();
@@ -794,7 +793,6 @@ namespace AirlinePhase2
                         nextTicketId = Convert.ToInt32(result) + 1;
                     }
 
-                    // 3. Insert all cart items
                     foreach (var item in cartItems)
                     {
                         int baggageLimit = item.SeatClass.Contains("Business") ? 40 : 30;
@@ -821,7 +819,6 @@ namespace AirlinePhase2
                         nextTicketId++;
                     }
 
-                    // 4. Finish up
                     MessageBox.Show($"Successfully booked {cartItems.Count} ticket(s)!", "Booking Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                     ResetForm();

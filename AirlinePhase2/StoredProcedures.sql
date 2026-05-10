@@ -1,3 +1,32 @@
+CREATE OR ALTER PROCEDURE InsertPassenger
+    @NID VARCHAR(20),
+    @Passport VARCHAR(50),
+    @Nat VARCHAR(50),
+    @Gen VARCHAR(10),
+    @Name VARCHAR(100),
+    @Email VARCHAR(100),
+    @Phone VARCHAR(20)
+AS
+BEGIN
+    INSERT INTO Passengers (National_Id, Passport_No, Nationality, Gender, Name, Email, Phone_No) 
+    VALUES (@NID, @Passport, @Nat, @Gen, @Name, @Email, @Phone);
+END;
+GO
+
+
+
+
+CREATE OR ALTER PROCEDURE DeletePassenger
+    @NID VARCHAR(20)
+AS
+BEGIN
+    DELETE FROM Tickets WHERE National_Id = @NID;
+    DELETE FROM Passengers WHERE National_Id = @NID;
+END;
+GO
+
+
+
 CREATE OR ALTER PROCEDURE SearchPassenger
     @Input VARCHAR(50)
 AS
